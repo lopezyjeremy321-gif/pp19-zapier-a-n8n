@@ -3,7 +3,7 @@
  "nodes": [
   {
    "parameters": {},
-   "id": "c41ed125-0b81-4cd7-a6bb-3f47038581be",
+   "id": "9d338a34-efe0-4cf2-8fc4-0496a1b19566",
    "name": "Google Business Profile: New Review",
    "type": "n8n-nodes-base.scheduleTrigger",
    "typeVersion": 1,
@@ -17,7 +17,7 @@
    "parameters": {
     "jsCode": "const b = $input.first().json || {};\nreturn [{ json: { rating: Number(b.rating), text: String(b.text || '') } }];"
    },
-   "id": "4e98dab4-35d6-4a2b-bd5c-8f8d8d409e07",
+   "id": "573f6038-3de4-4b7a-8747-61dd4b83fb5e",
    "name": "Prepare",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -28,7 +28,7 @@
   },
   {
    "parameters": {},
-   "id": "71594a18-0519-41c8-9e55-189b91199181",
+   "id": "38de2d7a-4e09-4cba-9567-fb7909a33e9f",
    "name": "slack",
    "type": "n8n-nodes-base.slack",
    "typeVersion": 1,

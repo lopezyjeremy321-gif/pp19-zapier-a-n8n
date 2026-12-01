@@ -3,7 +3,7 @@
  "nodes": [
   {
    "parameters": {},
-   "id": "94eafdb1-ea8f-44b2-8d70-f8bf731dff7d",
+   "id": "591bd25c-3955-44f4-b30e-18713c848ee3",
    "name": "Gmail: New Attachment",
    "type": "n8n-nodes-base.gmailTrigger",
    "typeVersion": 1,
@@ -17,7 +17,7 @@
    "parameters": {
     "jsCode": "const b = $input.first().json || {};\nreturn [{ json: { filename: b.filename, supplier: b.supplier } }];"
    },
-   "id": "891a67d8-74b2-42f5-83c8-86e368623771",
+   "id": "fd493be2-a738-4a53-96ff-0401a6500933",
    "name": "Prepare",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -28,7 +28,7 @@
   },
   {
    "parameters": {},
-   "id": "0107007b-360d-4cb5-aeda-da1aad2aa246",
+   "id": "67abd778-2e5d-4ecd-a90c-2198d8fc0165",
    "name": "drive",
    "type": "n8n-nodes-base.googleDrive",
    "typeVersion": 1,
@@ -40,7 +40,7 @@
   },
   {
    "parameters": {},
-   "id": "6136bc21-a755-4a6c-8d3c-d3999872c745",
+   "id": "bf56a011-0a49-4ae7-8047-027c200c3354",
    "name": "sheets",
    "type": "n8n-nodes-base.googleSheets",
    "typeVersion": 1,

@@ -71,6 +71,109 @@
     ]
   },
   "level2": {
-    "skipped": "Docker no responde en esta máquina; solo se ejecutó el nivel 1."
+    "published_after_restart": true,
+    "n8n_version": "3.4.1",
+    "import_rc": 0,
+    "activate_rc": 0,
+    "flows": {
+      "Z01": {
+        "webhook": 200,
+        "services": [
+          "hubspot"
+        ],
+        "ok": true
+      },
+      "Z02": {
+        "webhook": 200,
+        "services": [
+          "sheets"
+        ],
+        "ok": true
+      },
+      "Z03": {
+        "webhook": 200,
+        "services": [
+          "slack"
+        ],
+        "ok": true
+      },
+      "Z04": {
+        "webhook": 200,
+        "services": [
+          "approval"
+        ],
+        "ok": true,
+        "sent_before_approval": false,
+        "sent_after_approval": true
+      },
+      "Z05": {
+        "webhook": 200,
+        "services": [
+          "slack"
+        ],
+        "ok": true
+      },
+      "Z06": {
+        "webhook": 200,
+        "services": [
+          "gmail-interno"
+        ],
+        "ok": true
+      },
+      "Z07": {
+        "webhook": 200,
+        "services": [
+          "approval"
+        ],
+        "ok": true,
+        "sent_before_approval": false,
+        "sent_after_approval": true
+      },
+      "Z08": {
+        "webhook": 200,
+        "services": [
+          "approval"
+        ],
+        "ok": true,
+        "sent_before_approval": false,
+        "sent_after_approval": true
+      },
+      "Z09": {
+        "webhook": 200,
+        "services": [
+          "slack"
+        ],
+        "ok": true
+      },
+      "Z10": {
+        "webhook": 200,
+        "services": [
+          "sheets",
+          "slack"
+        ],
+        "ok": true
+      },
+      "Z11": {
+        "webhook": 200,
+        "services": [
+          "drive",
+          "sheets"
+        ],
+        "ok": true
+      },
+      "Z12": {
+        "webhook": 200,
+        "services": [
+          "drive"
+        ],
+        "ok": true
+      }
+    },
+    "rejection_blocks_send": true,
+    "error_alert": true,
+    "stop_when_nothing_to_do": true,
+    "passed": 12,
+    "total": 12,
+    "log_tail": ""
   }
 }

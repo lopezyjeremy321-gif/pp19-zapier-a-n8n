@@ -7,7 +7,8 @@ Site: https://pp19-zapier-a-n8n.vercel.app/
 | Check | Result |
 |---|---|
 | 13 flows: structure + each step's code executed with sample data (Node) | 13/13 |
-| End-to-end test in real n8n | **pending**: Docker Desktop failed to start on this machine; runs with `python scripts/verify.py` |
+| End-to-end test in **real n8n 3.4.1** + Postgres 17 (webhook → approval → send) | **12/12** |
+| Nothing sent before approval · rejection blocks · errors alert · idle flows stop | yes · yes · yes · yes |
 | Server scripts (syntax + dry run on Ubuntu/WSL) | 8/8 |
 | Calculator verdicts (4 bills) | 4/4 |
 | Accessibility (axe) | 0 violations |

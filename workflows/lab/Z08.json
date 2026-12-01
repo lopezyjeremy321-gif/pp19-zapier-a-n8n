@@ -9,7 +9,7 @@
     "responseMode": "onReceived",
     "options": {}
    },
-   "id": "d289fd7b-5691-44ac-836b-574cf5206e82",
+   "id": "8c41780e-6e5c-45a4-a08a-1247bb156c10",
    "name": "Webhook",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2,
@@ -17,13 +17,13 @@
     0,
     0
    ],
-   "webhookId": "3f34ebe0-40b3-4237-942a-85b613c9ad0a"
+   "webhookId": "ba4e6f63-0b36-4cfe-be9a-5bd7231b5170"
   },
   {
    "parameters": {
     "jsCode": "const b = $input.first().json.body || {};\nreturn [{ json: { phone: b.phone, text: 'Ferretería Los Alcarrizos: su entrega está agendada para ' + b.date + '.' } }];"
    },
-   "id": "5d455249-a4a0-42c9-9e82-603c74f10286",
+   "id": "0c8e0a9b-57d9-42de-9fce-a05b5a763881",
    "name": "Prepare",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -41,7 +41,7 @@
     "jsonBody": "={{ JSON.stringify({ zap: 'Z08', preview: $('Prepare').first().json, resumeUrl: $execution.resumeUrl }) }}",
     "options": {}
    },
-   "id": "8c54b957-4e1e-49df-9779-2538657fc6c9",
+   "id": "8b28bb57-3cac-4003-8045-1ee6a267489a",
    "name": "Pedir aprobación",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -53,9 +53,10 @@
   {
    "parameters": {
     "resume": "webhook",
+    "httpMethod": "POST",
     "options": {}
    },
-   "id": "eb204c65-ffa4-4101-9a0b-6fba7b8a8c84",
+   "id": "a1a68285-6506-42fb-afbd-c639136b6d20",
    "name": "Esperar aprobación",
    "type": "n8n-nodes-base.wait",
    "typeVersion": 1.1,
@@ -63,13 +64,13 @@
     660,
     0
    ],
-   "webhookId": "0075cd0c-f350-46ef-a5ee-4413382c1d9a"
+   "webhookId": "ffd7d7ad-a2d1-4344-b342-d31c0baf9beb"
   },
   {
    "parameters": {
-    "jsCode": "const q = $input.first().json.query || {};\nif (q.approved !== 'true') return [];\nreturn [{ json: $('Prepare').first().json }];"
+    "jsCode": "const b = $input.first().json.body || {};\nif (b.approved !== true && b.approved !== 'true') return [];\nreturn [{ json: $('Prepare').first().json }];"
    },
-   "id": "9e57b10d-3670-4b4c-8fc3-ea6254f47ede",
+   "id": "27ac57a9-9a8f-42d6-bfc5-a213d986f825",
    "name": "Solo si aprobado",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -87,7 +88,7 @@
     "jsonBody": "={{ JSON.stringify({ to: $('Prepare').first().json.phone, body: $('Prepare').first().json.text }) }}",
     "options": {}
    },
-   "id": "d723dca9-029a-4ed4-a82b-4e1c728acc89",
+   "id": "8f264bd2-818c-4af5-887a-cc0d98ae5989",
    "name": "Enviar a twilio",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,

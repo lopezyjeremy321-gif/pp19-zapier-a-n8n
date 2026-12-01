@@ -9,7 +9,7 @@
     "responseMode": "onReceived",
     "options": {}
    },
-   "id": "a95c5e39-a5c4-4032-9ce3-f411aeac67b1",
+   "id": "3f130620-0bef-4ac3-ad23-881ee6d349b7",
    "name": "Webhook",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2,
@@ -17,13 +17,13 @@
     0,
     0
    ],
-   "webhookId": "2823384d-88fe-420b-909f-93abb8ead802"
+   "webhookId": "1217e9c1-25a8-4e07-acac-497a4460abcb"
   },
   {
    "parameters": {
     "jsCode": "const b = $input.first().json.body || {};\nreturn [{ json: { refund_id: b.refund_id, amount: Number(b.amount) } }];"
    },
-   "id": "2f5f0142-e6c8-40bb-b0d6-fc6d85284eb4",
+   "id": "838c84e5-5232-42a7-8d1f-6eed523fda9c",
    "name": "Prepare",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -41,7 +41,7 @@
     "jsonBody": "={{ JSON.stringify({ sheet: 'reembolsos', row: [$('Prepare').first().json.refund_id, $('Prepare').first().json.amount] }) }}",
     "options": {}
    },
-   "id": "01402681-da97-4207-b882-46306c33039e",
+   "id": "28511b69-6bf5-4c09-8b0b-88a9a52ab6c4",
    "name": "Enviar a sheets",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -59,7 +59,7 @@
     "jsonBody": "={{ JSON.stringify({ channel: '#ventas', text: 'Reembolso ' + $('Prepare').first().json.refund_id + ': $' + $('Prepare').first().json.amount }) }}",
     "options": {}
    },
-   "id": "c6d883dd-b757-4bdd-8e20-7c6b7cfe8aa9",
+   "id": "604ec884-abd9-4ac2-ba6f-3f19478eac19",
    "name": "Enviar a slack",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,

@@ -13,7 +13,8 @@ Sitio: https://pp19-zapier-a-n8n.vercel.app/es/ (EN: https://pp19-zapier-a-n8n.v
 | Medición | Resultado |
 |---|---|
 | 13 flujos (12 + alertas): estructura y código de cada paso ejecutado con datos de ejemplo (Node) | 13/13 |
-| Prueba de punta a punta en n8n real (webhook → aprobación → envío, rechazo, alerta) | **pendiente**: Docker Desktop no arrancó en esta máquina ("unable to start"). Corre con `python scripts/verify.py` cuando Docker funcione |
+| Prueba de punta a punta en **n8n 3.4.1 real** con Postgres 17 (webhook → aprobación → envío) | **12/12** |
+| Nada sale antes de aprobar · rechazar bloquea el envío · error dispara alerta · sin trabajo el flujo se detiene | sí · sí · sí · sí |
 | Scripts del servidor (sintaxis + simulación en Ubuntu/WSL, sin cambiar nada) | 8/8 |
 | Calculadora: 4 facturas distintas, veredicto correcto | 4/4 |
 | Accesibilidad (axe, EN/ES, claro y oscuro) | 0 violaciones |

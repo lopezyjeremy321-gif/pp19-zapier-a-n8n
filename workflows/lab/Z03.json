@@ -9,7 +9,7 @@
     "responseMode": "onReceived",
     "options": {}
    },
-   "id": "32bb0a41-bdca-452b-901b-89154b414b16",
+   "id": "6319b4ab-0355-4124-a4ac-0ecb0d23f9ce",
    "name": "Webhook",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2,
@@ -17,13 +17,13 @@
     0,
     0
    ],
-   "webhookId": "f2f8facf-e183-4b6d-a056-5a2d508bb87d"
+   "webhookId": "a07289cc-c130-4f08-9302-da4af838a753"
   },
   {
    "parameters": {
     "jsCode": "const b = $input.first().json.body || {};\nreturn [{ json: { invoice: b.invoice, amount: String(b.amount) } }];"
    },
-   "id": "7bc16b19-75c1-4f88-8d86-08cae055feb1",
+   "id": "99a14264-074d-43f7-8a94-d00f71c1febf",
    "name": "Prepare",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -41,7 +41,7 @@
     "jsonBody": "={{ JSON.stringify({ channel: '#ventas', text: 'Pago recibido: ' + $('Prepare').first().json.invoice + ' por $' + $('Prepare').first().json.amount }) }}",
     "options": {}
    },
-   "id": "362edcd1-32aa-4942-ad0b-1c44adcbb862",
+   "id": "764d612f-349e-42d5-be3d-76e975049d32",
    "name": "Enviar a slack",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,

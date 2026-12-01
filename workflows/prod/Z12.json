@@ -3,7 +3,7 @@
  "nodes": [
   {
    "parameters": {},
-   "id": "a63749ce-4b71-4668-a42b-3da48144062f",
+   "id": "d0e7746b-0c2f-48b5-845a-08427b12f760",
    "name": "Schedule: Every Week",
    "type": "n8n-nodes-base.scheduleTrigger",
    "typeVersion": 1,
@@ -17,7 +17,7 @@
    "parameters": {
     "jsCode": "return [{ json: { file: 'respaldo-' + new Date().toISOString().slice(0, 10) + '.csv' } }];"
    },
-   "id": "04b33a9e-20e5-4284-8e28-61183fa78139",
+   "id": "a072516b-e830-4449-b0ff-1fc4459d2dfb",
    "name": "Prepare",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -28,7 +28,7 @@
   },
   {
    "parameters": {},
-   "id": "eb35fc83-89c7-437f-8f66-2ad45200024b",
+   "id": "9c46109c-5bfe-4a32-98bd-2581bb5357fd",
    "name": "drive",
    "type": "n8n-nodes-base.googleDrive",
    "typeVersion": 1,

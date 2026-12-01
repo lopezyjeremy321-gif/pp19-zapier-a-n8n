@@ -62,6 +62,18 @@ def _http(name, service, body_obj, x):
             "id": _id(), "name": name, "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": [x, 0]}
 
 
+def WAIT(x):
+    # n8n 3.x firma la URL de reanudación (?signature=...): no se le pueden añadir parámetros.
+    # La decisión llega en el CUERPO de un POST a la URL firmada, sin modificarla.
+    return {"parameters": {"resume": "webhook", "httpMethod": "POST", "options": {}}, "id": _id(), "name": "Esperar aprobación",
+            "type": "n8n-nodes-base.wait", "typeVersion": 1.1, "position": [x, 0], "webhookId": _id()}
+
+
+def CHECK(x):
+    js = "const b = $input.first().json.body || {};\nif (b.approved !== true && b.approved !== 'true') return [];\nreturn [{ json: " + P + " }];"
+    return {"parameters": {"jsCode": js}, "id": _id(), "name": "Solo si aprobado", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [x, 0]}
+
+
 def _chain(nodes):
     conns = {}
     for a, b in zip(nodes, nodes[1:]):
@@ -79,10 +91,8 @@ def lab_workflow(zid: str, title: str) -> dict:
         nodes.append({"parameters": {"method": "POST", "url": f"{MOCK}/approval", "sendBody": True, "specifyBody": "json",
                                      "jsonBody": "={{ JSON.stringify({ zap: '" + zid + "', preview: " + P + ", resumeUrl: $execution.resumeUrl }) }}", "options": {}},
                       "id": _id(), "name": "Pedir aprobación", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": [x, 0]})
-        nodes.append({"parameters": {"resume": "webhook", "options": {}}, "id": _id(), "name": "Esperar aprobación", "type": "n8n-nodes-base.wait",
-                      "typeVersion": 1.1, "position": [x + 220, 0], "webhookId": _id()})
-        nodes.append({"parameters": {"jsCode": "const q = $input.first().json.query || {};\nif (q.approved !== 'true') return [];\nreturn [{ json: " + P + " }];"},
-                      "id": _id(), "name": "Solo si aprobado", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [x + 440, 0]})
+        nodes.append(WAIT(x + 220))
+        nodes.append(CHECK(x + 440))
         x += 660
     for i, (service, body) in enumerate(s["sends"]):
         nodes.append(_http(f"Enviar a {service}", service, body, x + 220 * i))
@@ -108,10 +118,8 @@ def prod_workflow(z: dict) -> dict:
     x = 440
     if s.get("approval"):
         nodes += [{"parameters": {}, "id": _id(), "name": "Pedir aprobación (Slack/Telegram con enlace)", "type": "n8n-nodes-base.slack", "typeVersion": 2.2, "position": [x, 0],
-                   "notes": "Mensaje al responsable con vista previa y el enlace {{$execution.resumeUrl}}?approved=true"},
-                  {"parameters": {"resume": "webhook", "options": {}}, "id": _id(), "name": "Esperar aprobación", "type": "n8n-nodes-base.wait", "typeVersion": 1.1, "position": [x + 220, 0], "webhookId": _id()},
-                  {"parameters": {"jsCode": "const q = $input.first().json.query || {};\nif (q.approved !== 'true') return [];\nreturn [{ json: " + P + " }];"},
-                   "id": _id(), "name": "Solo si aprobado", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [x + 440, 0]}]
+                   "notes": "Mensaje al responsable con vista previa y botones Aprobar/Rechazar que hacen POST a {{$execution.resumeUrl}} (sin modificarla) con {\"approved\": true|false}"},
+                  WAIT(x + 220), CHECK(x + 440)]
         x += 660
     for i, (service, _body) in enumerate(s["sends"]):
         nodes.append({"parameters": {}, "id": _id(), "name": f"{service}", "type": PROD_ACTION[service], "typeVersion": 1, "position": [x + 220 * i, 0],

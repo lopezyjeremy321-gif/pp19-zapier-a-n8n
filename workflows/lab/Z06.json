@@ -9,7 +9,7 @@
     "responseMode": "onReceived",
     "options": {}
    },
-   "id": "8d0c6c1e-bbdd-418b-bac3-c2c870b41275",
+   "id": "1fc033de-3f3c-4719-846a-efdef47587c5",
    "name": "Webhook",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2,
@@ -17,13 +17,13 @@
     0,
     0
    ],
-   "webhookId": "7d5c7459-9874-43c8-9bc8-ff0d57b02325"
+   "webhookId": "f01501f7-322f-42e8-be3c-c5baa4848fe4"
   },
   {
    "parameters": {
     "jsCode": "const s = ($input.first().json.body || {}).sales || [];\nconst total = s.reduce((a, x) => a + Number(x.total || 0), 0);\nreturn [{ json: { count: s.length, total: Math.round(total * 100) / 100 } }];"
    },
-   "id": "2f61c400-4417-4059-9cc5-941c8ddf2ba4",
+   "id": "a5c8d24a-3900-4f99-ad2e-5a115337362c",
    "name": "Prepare",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -41,7 +41,7 @@
     "jsonBody": "={{ JSON.stringify({ to: 'dueno@ferreteria-demo.test', subject: 'Ventas del día', body: $('Prepare').first().json.count + ' ventas, total $' + $('Prepare').first().json.total }) }}",
     "options": {}
    },
-   "id": "257e4251-4cc4-4047-a623-53b70c51ef82",
+   "id": "6f7b5b1f-83c6-4704-9d54-3c6cc28c6340",
    "name": "Enviar a gmail-interno",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,

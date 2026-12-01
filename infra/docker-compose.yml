@@ -4,7 +4,7 @@ name: n8n-cliente
 
 services:
   postgres:
-    image: postgres:16.6-alpine
+    image: postgres:17.12-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: n8n
@@ -32,7 +32,7 @@ services:
       N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?define N8N_ENCRYPTION_KEY en .env}
       N8N_HOST: ${N8N_DOMAIN:?define N8N_DOMAIN}
       N8N_PROTOCOL: https
-      WEBHOOK_URL: https://${N8N_DOMAIN}/
+      N8N_WEBHOOK_URL: https://${N8N_DOMAIN}/
       N8N_PROXY_HOPS: 1
       GENERIC_TIMEZONE: ${TZ:-America/Santo_Domingo}
       N8N_DIAGNOSTICS_ENABLED: "false"

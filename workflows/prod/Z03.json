@@ -3,7 +3,7 @@
  "nodes": [
   {
    "parameters": {},
-   "id": "18df504e-0c9a-4d21-a25e-8849cd072c8d",
+   "id": "dbb42c68-da36-452c-9cdb-213c1aaad6a4",
    "name": "QuickBooks Online: New Payment",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 1,
@@ -17,7 +17,7 @@
    "parameters": {
     "jsCode": "const b = $input.first().json || {};\nreturn [{ json: { invoice: b.invoice, amount: String(b.amount) } }];"
    },
-   "id": "3f455e25-94e7-465d-9511-8ecba369c108",
+   "id": "af35aa5b-ddc6-4ed8-8fea-e3f01bd8d61b",
    "name": "Prepare",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -28,7 +28,7 @@
   },
   {
    "parameters": {},
-   "id": "87d257e2-9063-454b-936e-3c3164cfa8b5",
+   "id": "3e990183-1e9a-4008-b877-41b0960c27d1",
    "name": "slack",
    "type": "n8n-nodes-base.slack",
    "typeVersion": 1,

@@ -3,7 +3,7 @@
  "nodes": [
   {
    "parameters": {},
-   "id": "5e7027f5-cc62-4d29-a082-7840f0382e67",
+   "id": "43ac2d9b-aabb-42f4-a453-6ebdffb81c07",
    "name": "Schedule: Every Day",
    "type": "n8n-nodes-base.scheduleTrigger",
    "typeVersion": 1,
@@ -17,7 +17,7 @@
    "parameters": {
     "jsCode": "const s = ($input.first().json || {}).sales || [];\nconst total = s.reduce((a, x) => a + Number(x.total || 0), 0);\nreturn [{ json: { count: s.length, total: Math.round(total * 100) / 100 } }];"
    },
-   "id": "f6c28081-4a0f-4b73-b0ff-af8e0898bb69",
+   "id": "12cc898e-9b56-494e-82fc-d81737c3633d",
    "name": "Prepare",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -28,7 +28,7 @@
   },
   {
    "parameters": {},
-   "id": "962f16ec-5054-4e93-8dcc-43d163f36d5c",
+   "id": "9b75a04d-24df-4943-aba8-31923f53fe64",
    "name": "gmail-interno",
    "type": "n8n-nodes-base.gmail",
    "typeVersion": 1,

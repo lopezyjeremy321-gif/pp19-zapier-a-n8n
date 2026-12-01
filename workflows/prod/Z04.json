@@ -3,7 +3,7 @@
  "nodes": [
   {
    "parameters": {},
-   "id": "803aa39b-574a-424d-b7b6-05066b2249e8",
+   "id": "eecd3da6-61dc-4800-8867-27b5739de75b",
    "name": "Shopify: New Customer",
    "type": "n8n-nodes-base.shopifyTrigger",
    "typeVersion": 1,
@@ -17,7 +17,7 @@
    "parameters": {
     "jsCode": "const b = $input.first().json || {};\nconst name = String(b.name || '').split(' ')[0];\nreturn [{ json: { to: b.email, subject: 'Bienvenido a Ferretería Los Alcarrizos', text: 'Hola ' + name + ', gracias por su primera compra.' } }];"
    },
-   "id": "708c53ea-5039-4c2b-8a34-1587483050f0",
+   "id": "d4e9f05f-fc1b-42ef-9ef7-25c43142d754",
    "name": "Prepare",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -28,7 +28,7 @@
   },
   {
    "parameters": {},
-   "id": "5efd79be-d8ff-4900-aca9-ba13b6615793",
+   "id": "bf7e540d-5703-461c-894c-2f0423d0cf23",
    "name": "Pedir aprobación (Slack/Telegram con enlace)",
    "type": "n8n-nodes-base.slack",
    "typeVersion": 2.2,
@@ -36,14 +36,15 @@
     440,
     0
    ],
-   "notes": "Mensaje al responsable con vista previa y el enlace {{$execution.resumeUrl}}?approved=true"
+   "notes": "Mensaje al responsable con vista previa y botones Aprobar/Rechazar que hacen POST a {{$execution.resumeUrl}} (sin modificarla) con {\"approved\": true|false}"
   },
   {
    "parameters": {
     "resume": "webhook",
+    "httpMethod": "POST",
     "options": {}
    },
-   "id": "632ef582-ff8c-42e7-8e02-018cf6fc6423",
+   "id": "c0885368-6e00-4a36-8f56-e57de92ee8db",
    "name": "Esperar aprobación",
    "type": "n8n-nodes-base.wait",
    "typeVersion": 1.1,
@@ -51,13 +52,13 @@
     660,
     0
    ],
-   "webhookId": "c88a111f-e9e4-4c90-89e8-17ca1704818b"
+   "webhookId": "1cdc6458-5537-42eb-a56f-861d2e508765"
   },
   {
    "parameters": {
-    "jsCode": "const q = $input.first().json.query || {};\nif (q.approved !== 'true') return [];\nreturn [{ json: $('Prepare').first().json }];"
+    "jsCode": "const b = $input.first().json.body || {};\nif (b.approved !== true && b.approved !== 'true') return [];\nreturn [{ json: $('Prepare').first().json }];"
    },
-   "id": "f98a79a5-57f1-40ae-a888-2b72228eabd5",
+   "id": "e0202f5e-eecb-479e-a579-0be8efa6dbc5",
    "name": "Solo si aprobado",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -68,7 +69,7 @@
   },
   {
    "parameters": {},
-   "id": "935fac66-9b09-4a09-9429-58de6132ffd6",
+   "id": "df3bbc50-b1c8-40ba-82ff-8d6dc92c31ee",
    "name": "gmail",
    "type": "n8n-nodes-base.gmail",
    "typeVersion": 1,

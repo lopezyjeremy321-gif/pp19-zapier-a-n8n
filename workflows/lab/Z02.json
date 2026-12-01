@@ -9,7 +9,7 @@
     "responseMode": "onReceived",
     "options": {}
    },
-   "id": "a2946449-2fd0-47eb-b452-14caad946a35",
+   "id": "2d2edc42-8018-40ae-abf4-660e223af8be",
    "name": "Webhook",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2,
@@ -17,13 +17,13 @@
     0,
     0
    ],
-   "webhookId": "5871e7b0-0758-4933-afe5-0e7f7b6dfbca"
+   "webhookId": "ee445566-360f-4dbd-8f4f-6ae399e0f23d"
   },
   {
    "parameters": {
     "jsCode": "const b = $input.first().json.body || {};\nreturn [{ json: { order_id: b.order_id, total: Number(b.total) } }];"
    },
-   "id": "d274f932-1fac-4d0f-9389-8843b92f491a",
+   "id": "29f94fb0-971d-478d-ac67-68347a5b9d79",
    "name": "Prepare",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -41,7 +41,7 @@
     "jsonBody": "={{ JSON.stringify({ sheet: 'ventas', row: [$('Prepare').first().json.order_id, $('Prepare').first().json.total] }) }}",
     "options": {}
    },
-   "id": "fd1d22c4-f8c7-4ba1-b7f5-8ef57c04d23d",
+   "id": "e5f9080c-5011-4fd0-9396-fea2c360624e",
    "name": "Enviar a sheets",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,

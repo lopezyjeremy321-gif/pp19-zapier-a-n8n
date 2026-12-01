@@ -9,7 +9,7 @@
     "responseMode": "onReceived",
     "options": {}
    },
-   "id": "5986f9e9-c633-4307-923e-2e434b2ad83d",
+   "id": "8605ae18-922e-4809-ba73-f34f2b3ce7ef",
    "name": "Webhook",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2,
@@ -17,13 +17,13 @@
     0,
     0
    ],
-   "webhookId": "87aabf68-341c-42a5-b431-317379c6e3a0"
+   "webhookId": "a785e34e-9dc8-452c-a197-a8fd4e316857"
   },
   {
    "parameters": {
     "jsCode": "const b = $input.first().json.body || {};\nif (Number(b.stock) >= Number(b.min)) return [];\nreturn [{ json: { to: b.supplier_email, subject: 'Orden de compra ' + b.sku, text: 'Por favor envíen ' + (Number(b.min) * 2 - Number(b.stock)) + ' unidades de ' + b.sku + '.' } }];"
    },
-   "id": "88bbfcd1-646c-416e-b83a-0208fc355fc2",
+   "id": "04265d9a-e72f-4199-be50-203037930fc2",
    "name": "Prepare",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -41,7 +41,7 @@
     "jsonBody": "={{ JSON.stringify({ zap: 'Z07', preview: $('Prepare').first().json, resumeUrl: $execution.resumeUrl }) }}",
     "options": {}
    },
-   "id": "6ecfe1e3-96c8-491d-bfae-9929b18a718d",
+   "id": "b2ea7cac-068e-4478-92a7-d1d0aacce58c",
    "name": "Pedir aprobación",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -53,9 +53,10 @@
   {
    "parameters": {
     "resume": "webhook",
+    "httpMethod": "POST",
     "options": {}
    },
-   "id": "39674011-2b5f-4e99-b640-66ab8a272363",
+   "id": "a5ae4a64-8dfb-46d2-b9f5-0449a7782833",
    "name": "Esperar aprobación",
    "type": "n8n-nodes-base.wait",
    "typeVersion": 1.1,
@@ -63,13 +64,13 @@
     660,
     0
    ],
-   "webhookId": "d3555f28-2b91-4329-90a3-2aac561b5bcd"
+   "webhookId": "541f611d-922d-4e17-b985-f8b53c697d2a"
   },
   {
    "parameters": {
-    "jsCode": "const q = $input.first().json.query || {};\nif (q.approved !== 'true') return [];\nreturn [{ json: $('Prepare').first().json }];"
+    "jsCode": "const b = $input.first().json.body || {};\nif (b.approved !== true && b.approved !== 'true') return [];\nreturn [{ json: $('Prepare').first().json }];"
    },
-   "id": "504e01b0-2d85-42ce-bd29-7beef8b5fad1",
+   "id": "7d8ceefd-3134-4bae-b377-8d0c861b6982",
    "name": "Solo si aprobado",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -87,7 +88,7 @@
     "jsonBody": "={{ JSON.stringify({ to: $('Prepare').first().json.to, subject: $('Prepare').first().json.subject, body: $('Prepare').first().json.text }) }}",
     "options": {}
    },
-   "id": "d7f37af6-f759-440c-842b-564a711a5f73",
+   "id": "b8a2caaa-c5d3-454a-b070-2042fbe0da28",
    "name": "Enviar a gmail",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,

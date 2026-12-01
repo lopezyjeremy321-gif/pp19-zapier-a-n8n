@@ -9,7 +9,7 @@
     "responseMode": "onReceived",
     "options": {}
    },
-   "id": "592d7982-36b7-416c-906a-cd7c3f053f45",
+   "id": "c59698d1-0b7e-4759-b93c-f11becc1d59a",
    "name": "Webhook",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2,
@@ -17,13 +17,13 @@
     0,
     0
    ],
-   "webhookId": "55d32885-7d7f-4799-9e7b-c742ce0de477"
+   "webhookId": "12928c2d-2e51-435a-b6e9-fa80f051e32d"
   },
   {
    "parameters": {
     "jsCode": "const b = $input.first().json.body || {};\nreturn [{ json: { rating: Number(b.rating), text: String(b.text || '') } }];"
    },
-   "id": "7fba1aa8-7d9c-4a34-b4cb-03b804a9478c",
+   "id": "1889e12f-f345-4289-bde0-4501c3ea059f",
    "name": "Prepare",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -41,7 +41,7 @@
     "jsonBody": "={{ JSON.stringify({ channel: '#resenas', text: 'Reseña nueva (' + $('Prepare').first().json.rating + ' estrellas): ' + $('Prepare').first().json.text }) }}",
     "options": {}
    },
-   "id": "07af8e93-9f29-4e10-afbf-f69e4a36c330",
+   "id": "fb79277e-5d65-43ca-a6e6-47cffafb7b10",
    "name": "Enviar a slack",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,

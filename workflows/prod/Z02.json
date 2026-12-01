@@ -3,7 +3,7 @@
  "nodes": [
   {
    "parameters": {},
-   "id": "e5765401-02ef-4da0-9fef-e60bed2adca1",
+   "id": "be3d21ca-6b06-46a1-aabf-84699d8df00c",
    "name": "Shopify: New Order",
    "type": "n8n-nodes-base.shopifyTrigger",
    "typeVersion": 1,
@@ -17,7 +17,7 @@
    "parameters": {
     "jsCode": "const b = $input.first().json || {};\nreturn [{ json: { order_id: b.order_id, total: Number(b.total) } }];"
    },
-   "id": "1acf55a7-37fb-4fb9-9b87-58145d5ffc12",
+   "id": "6379bb61-66fe-4f6b-a8ad-ec05e7e4b334",
    "name": "Prepare",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -28,7 +28,7 @@
   },
   {
    "parameters": {},
-   "id": "7ee5b163-ffd0-4d49-a1c2-9fd1c0334f9c",
+   "id": "61162723-194f-4442-b214-98c33627dd2b",
    "name": "sheets",
    "type": "n8n-nodes-base.googleSheets",
    "typeVersion": 1,

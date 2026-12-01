@@ -92,7 +92,43 @@ def docker_ok():
 
 
 def records():
-    return httpx.get(f"{MOCK}/_records", timeout=10).json()
+    for _ in range(3):
+        try:
+            return httpx.get(f"{MOCK}/_records", timeout=30).json()
+        except httpx.HTTPError:
+            time.sleep(2)
+    return []
+
+
+def post(path, payload):
+    """POST al webhook con reintentos; devuelve el código HTTP o 0 si no respondió."""
+    for _ in range(3):
+        try:
+            return httpx.post(f"{N8N}/webhook/{path}", json=payload, timeout=30).status_code
+        except httpx.HTTPError:
+            time.sleep(3)
+    return 0
+
+
+def resume(url, approved):
+    """POST a la URL firmada SIN modificarla; la decisión va en el cuerpo."""
+    for _ in range(3):
+        try:
+            return httpx.post(url, json={"approved": approved == "true"}, timeout=30).status_code
+        except httpx.HTTPError:
+            time.sleep(3)
+    return 0
+
+
+def wait_published(n, timeout=120):
+    """Espera a que n8n anuncie los flujos publicados tras el reinicio."""
+    end = time.time() + timeout
+    while time.time() < end:
+        logs = subprocess.run(COMPOSE + ["logs", "--tail", "40", "n8n"], capture_output=True, text=True).stdout
+        if f"{n} published workflows" in logs.split("Version:")[-1]:
+            return True
+        time.sleep(3)
+    return False
 
 
 def wait_for(pred, timeout=20):
@@ -115,14 +151,18 @@ def level2():
             pass
         time.sleep(2)
     version = subprocess.run(COMPOSE + ["exec", "-T", "n8n", "n8n", "--version"], capture_output=True, text=True).stdout.strip()
-    imp = subprocess.run(COMPOSE + ["exec", "-T", "n8n", "n8n", "import:workflow", "--separate", "--input=/workflows"], capture_output=True, text=True)
+    # La importación falla si n8n aún está migrando su base de datos: reintentar.
+    imp = None
+    for _ in range(10):
+        imp = subprocess.run(COMPOSE + ["exec", "-T", "n8n", "n8n", "import:workflow", "--separate", "--input=/workflows"], capture_output=True, text=True)
+        if "Successfully imported" in imp.stdout + imp.stderr:
+            break
+        time.sleep(6)
     ids = [json.loads(f.read_text(encoding="utf-8"))["id"] for f in sorted(LAB.glob("Z*.json"))]
+    # n8n 3.x: publish:workflow por flujo (update:workflow ya no existe)
     act = None
-    for cmd in (["n8n", "update:workflow", "--all", "--active=true"],):
-        act = subprocess.run(COMPOSE + ["exec", "-T", "n8n"] + cmd, capture_output=True, text=True)
-    if act is None or act.returncode != 0:
-        for i in ids:
-            act = subprocess.run(COMPOSE + ["exec", "-T", "n8n", "n8n", "publish:workflow", f"--id={i}"], capture_output=True, text=True)
+    for i in ids:
+        act = subprocess.run(COMPOSE + ["exec", "-T", "n8n", "n8n", "publish:workflow", f"--id={i}"], capture_output=True, text=True)
     subprocess.run(COMPOSE + ["restart", "n8n"], capture_output=True)
     for _ in range(60):
         try:
@@ -131,47 +171,48 @@ def level2():
         except httpx.HTTPError:
             pass
         time.sleep(2)
+    published = wait_published(len(ids))
     time.sleep(3)
     results = {}
     for zid, (payload, _) in CASES.items():
-        httpx.delete(f"{MOCK}/_records")
-        r = httpx.post(f"{N8N}/webhook/{zid.lower()}", json=payload, timeout=15)
+        httpx.delete(f"{MOCK}/_records", timeout=30)
+        code = post(zid.lower(), payload)
         want = EXPECT_SERVICES[zid]
         recs = wait_for(lambda rr: all(any(x["service"] == s for x in rr) for s in want))
         got = [x["service"] for x in recs]
-        res = {"webhook": r.status_code, "services": got, "ok": r.status_code == 200 and all(s in got for s in want)}
+        res = {"webhook": code, "services": got, "ok": code == 200 and all(s in got for s in want)}
         if zid in APPROVAL:
             sent_before = any(x["service"] == APPROVAL[zid] for x in recs)
             appr = next((x for x in recs if x["service"] == "approval"), None)
             approved_sent = False
             if appr:
                 url = appr["body"]["resumeUrl"]
-                httpx.get(url, params={"approved": "true"}, timeout=15)
+                resume(url, "true")
                 recs2 = wait_for(lambda rr: any(x["service"] == APPROVAL[zid] for x in rr))
                 approved_sent = any(x["service"] == APPROVAL[zid] for x in recs2)
             res.update(sent_before_approval=sent_before, sent_after_approval=approved_sent, ok=res["ok"] and not sent_before and approved_sent)
         results[zid] = res
     # rechazo: Z08 con approved=false no envía SMS
-    httpx.delete(f"{MOCK}/_records")
-    httpx.post(f"{N8N}/webhook/z08", json=CASES["Z08"][0], timeout=15)
+    httpx.delete(f"{MOCK}/_records", timeout=30)
+    post("z08", CASES["Z08"][0])
     recs = wait_for(lambda rr: any(x["service"] == "approval" for x in rr))
     appr = next((x for x in recs if x["service"] == "approval"), None)
     if appr:
-        httpx.get(appr["body"]["resumeUrl"], params={"approved": "false"}, timeout=15)
+        resume(appr["body"]["resumeUrl"], "false")
     time.sleep(4)
     rejected_ok = bool(appr) and not any(x["service"] == "twilio" for x in records())
     # error: Z03 con FAIL → alerta
-    httpx.delete(f"{MOCK}/_records")
-    httpx.post(f"{N8N}/webhook/z03", json={"invoice": "F-1", "amount": "FAIL"}, timeout=15)
+    httpx.delete(f"{MOCK}/_records", timeout=30)
+    post("z03", {"invoice": "F-1", "amount": "FAIL"})
     recs = wait_for(lambda rr: any(x["service"] == "alerts" for x in rr), timeout=30)
     alert_ok = any(x["service"] == "alerts" for x in recs)
     # parada: Z05 sin inventario bajo no avisa
-    httpx.delete(f"{MOCK}/_records")
-    httpx.post(f"{N8N}/webhook/z05", json=STOP_CASES["Z05"], timeout=15)
+    httpx.delete(f"{MOCK}/_records", timeout=30)
+    post("z05", STOP_CASES["Z05"])
     time.sleep(4)
     stop_ok = not any(x["service"] == "slack" for x in records())
     logs = subprocess.run(COMPOSE + ["logs", "--tail", "30", "n8n"], capture_output=True, text=True).stdout[-1500:]
-    return {"n8n_version": version, "import_rc": imp.returncode, "activate_rc": act.returncode if act else None, "flows": results,
+    return {"published_after_restart": published, "n8n_version": version, "import_rc": imp.returncode, "activate_rc": act.returncode if act else None, "flows": results,
             "rejection_blocks_send": rejected_ok, "error_alert": alert_ok, "stop_when_nothing_to_do": stop_ok,
             "passed": sum(v["ok"] for v in results.values()), "total": len(results), "log_tail": logs if sum(v["ok"] for v in results.values()) < len(results) else ""}
 

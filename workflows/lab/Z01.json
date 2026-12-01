@@ -9,7 +9,7 @@
     "responseMode": "onReceived",
     "options": {}
    },
-   "id": "6a5ac1fc-1cbf-45d8-9a8b-3aaeef5d34e7",
+   "id": "36cf2328-a178-45ec-be3b-25fba1e9d6dd",
    "name": "Webhook",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2,
@@ -17,13 +17,13 @@
     0,
     0
    ],
-   "webhookId": "f8955f69-f9ae-451f-afb5-52a5ab7d7949"
+   "webhookId": "99d7a66f-0b5d-4e65-bd05-0ecc8923edbd"
   },
   {
    "parameters": {
     "jsCode": "const b = $input.first().json.body || {};\nreturn [{ json: { email: String(b.email || '').trim().toLowerCase(), name: String(b.name || '').trim().split(/\\s+/).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ') } }];"
    },
-   "id": "68557030-3fb2-417b-a35a-02ae9427c414",
+   "id": "d2a758cb-5dc3-4df1-b767-8632d12438a5",
    "name": "Prepare",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -41,7 +41,7 @@
     "jsonBody": "={{ JSON.stringify({ email: $('Prepare').first().json.email, firstname: $('Prepare').first().json.name }) }}",
     "options": {}
    },
-   "id": "dcdd1dc4-ca32-4028-bd87-13e90a0b57d2",
+   "id": "cc63695c-614e-4d50-b42c-5109d7c58974",
    "name": "Enviar a hubspot",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,

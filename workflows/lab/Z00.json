@@ -4,7 +4,7 @@
  "nodes": [
   {
    "parameters": {},
-   "id": "9390b088-3add-4824-b3e4-668b462a19c0",
+   "id": "13d997ac-2533-4f9d-86d8-356e6e6b0905",
    "name": "Error Trigger",
    "type": "n8n-nodes-base.errorTrigger",
    "typeVersion": 1,
@@ -22,7 +22,7 @@
     "jsonBody": "={{ JSON.stringify({ workflow: $json.workflow.name, error: ($json.execution.error || {}).message || 'error' }) }}",
     "options": {}
    },
-   "id": "ebcaac1a-ab5b-40e8-8ec3-93675d406716",
+   "id": "6809fd92-27fe-49d7-95a1-8e1ccb59fc1e",
    "name": "Alertar",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,

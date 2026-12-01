@@ -3,7 +3,7 @@
  "nodes": [
   {
    "parameters": {},
-   "id": "2978b284-91ee-4b53-9b5e-74120065e061",
+   "id": "d881bcea-06fd-4ec6-8abe-504aa761b86e",
    "name": "Google Sheets: Updated Row",
    "type": "n8n-nodes-base.googleSheetsTrigger",
    "typeVersion": 1,
@@ -17,7 +17,7 @@
    "parameters": {
     "jsCode": "const b = $input.first().json || {};\nif (Number(b.stock) >= Number(b.min)) return [];\nreturn [{ json: { to: b.supplier_email, subject: 'Orden de compra ' + b.sku, text: 'Por favor envíen ' + (Number(b.min) * 2 - Number(b.stock)) + ' unidades de ' + b.sku + '.' } }];"
    },
-   "id": "19a140ed-75e5-4699-9742-2ee0b64fcfea",
+   "id": "546611ca-0dac-4f1c-9bfb-55ea95841fb1",
    "name": "Prepare",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -28,7 +28,7 @@
   },
   {
    "parameters": {},
-   "id": "a4023cfc-5494-41c5-afae-dcc1599ae377",
+   "id": "5586a133-8338-45de-85c0-e56463d9c55d",
    "name": "Pedir aprobación (Slack/Telegram con enlace)",
    "type": "n8n-nodes-base.slack",
    "typeVersion": 2.2,
@@ -36,14 +36,15 @@
     440,
     0
    ],
-   "notes": "Mensaje al responsable con vista previa y el enlace {{$execution.resumeUrl}}?approved=true"
+   "notes": "Mensaje al responsable con vista previa y botones Aprobar/Rechazar que hacen POST a {{$execution.resumeUrl}} (sin modificarla) con {\"approved\": true|false}"
   },
   {
    "parameters": {
     "resume": "webhook",
+    "httpMethod": "POST",
     "options": {}
    },
-   "id": "59b8abd6-0424-416a-9ed9-33d2ad60ebcd",
+   "id": "fac9c8d3-ce6f-4ce3-ae19-d6bcd05b7026",
    "name": "Esperar aprobación",
    "type": "n8n-nodes-base.wait",
    "typeVersion": 1.1,
@@ -51,13 +52,13 @@
     660,
     0
    ],
-   "webhookId": "cd8a0e84-4f94-4a76-ac57-ade6580a4791"
+   "webhookId": "deb7aa91-836b-4ada-8830-41770b32aa11"
   },
   {
    "parameters": {
-    "jsCode": "const q = $input.first().json.query || {};\nif (q.approved !== 'true') return [];\nreturn [{ json: $('Prepare').first().json }];"
+    "jsCode": "const b = $input.first().json.body || {};\nif (b.approved !== true && b.approved !== 'true') return [];\nreturn [{ json: $('Prepare').first().json }];"
    },
-   "id": "a6a485b0-540b-4bef-85b6-4393750a595f",
+   "id": "4e3f859e-f8f8-4231-b197-2282e49faea9",
    "name": "Solo si aprobado",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -68,7 +69,7 @@
   },
   {
    "parameters": {},
-   "id": "96c13e2a-4759-4380-a16f-a1978d442d0c",
+   "id": "5426ac8b-b819-4d24-a529-6206e3b54738",
    "name": "gmail",
    "type": "n8n-nodes-base.gmail",
    "typeVersion": 1,
