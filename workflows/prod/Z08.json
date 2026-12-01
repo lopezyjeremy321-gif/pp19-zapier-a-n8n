@@ -1,0 +1,145 @@
+{
+ "name": "Z08 · Entrega agendada → SMS al cliente",
+ "nodes": [
+  {
+   "parameters": {},
+   "id": "260df594-b830-49ea-b501-5a6370a96b9e",
+   "name": "Google Calendar: New Event",
+   "type": "n8n-nodes-base.googleCalendarTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "notes": "Configurar credenciales del cliente en n8n (nunca en el repositorio)."
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json || {};\nreturn [{ json: { phone: b.phone, text: 'Ferretería Los Alcarrizos: su entrega está agendada para ' + b.date + '.' } }];"
+   },
+   "id": "e9f0e7c3-eda4-4d02-9c37-16fd8b2b3f14",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {},
+   "id": "e28bc4c7-96ac-47c9-8669-19abe3f89b0c",
+   "name": "Pedir aprobación (Slack/Telegram con enlace)",
+   "type": "n8n-nodes-base.slack",
+   "typeVersion": 2.2,
+   "position": [
+    440,
+    0
+   ],
+   "notes": "Mensaje al responsable con vista previa y el enlace {{$execution.resumeUrl}}?approved=true"
+  },
+  {
+   "parameters": {
+    "resume": "webhook",
+    "options": {}
+   },
+   "id": "eab2d52e-891c-4558-864b-2383851e0824",
+   "name": "Esperar aprobación",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    660,
+    0
+   ],
+   "webhookId": "b5f6252b-b18f-479f-9675-f6aa5c0631bc"
+  },
+  {
+   "parameters": {
+    "jsCode": "const q = $input.first().json.query || {};\nif (q.approved !== 'true') return [];\nreturn [{ json: $('Prepare').first().json }];"
+   },
+   "id": "15c612d6-4afb-4665-8499-81ca11cd19dd",
+   "name": "Solo si aprobado",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    880,
+    0
+   ]
+  },
+  {
+   "parameters": {},
+   "id": "964f03b8-ad63-4fc6-a061-61908d6716f0",
+   "name": "twilio",
+   "type": "n8n-nodes-base.twilio",
+   "typeVersion": 1,
+   "position": [
+    1100,
+    0
+   ],
+   "notes": "Plantilla: completar recurso y operación al instalar para el cliente."
+  }
+ ],
+ "connections": {
+  "Google Calendar: New Event": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "Pedir aprobación (Slack/Telegram con enlace)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pedir aprobación (Slack/Telegram con enlace)": {
+   "main": [
+    [
+     {
+      "node": "Esperar aprobación",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Esperar aprobación": {
+   "main": [
+    [
+     {
+      "node": "Solo si aprobado",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Solo si aprobado": {
+   "main": [
+    [
+     {
+      "node": "twilio",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "(id del flujo de alertas del cliente)"
+ },
+ "pinData": {}
+}

@@ -1,0 +1,84 @@
+{
+ "id": "pp19labZ03000000",
+ "name": "Z03 · Factura pagada → aviso en Slack (lab)",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "z03",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "id": "32bb0a41-bdca-452b-901b-89154b414b16",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "webhookId": "f2f8facf-e183-4b6d-a056-5a2d508bb87d"
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json.body || {};\nreturn [{ json: { invoice: b.invoice, amount: String(b.amount) } }];"
+   },
+   "id": "7bc16b19-75c1-4f88-8d86-08cae055feb1",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://mock:8000/slack",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ channel: '#ventas', text: 'Pago recibido: ' + $('Prepare').first().json.invoice + ' por $' + $('Prepare').first().json.amount }) }}",
+    "options": {}
+   },
+   "id": "362edcd1-32aa-4942-ad0b-1c44adcbb862",
+   "name": "Enviar a slack",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    440,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "Enviar a slack",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "pp19labZ00errors"
+ },
+ "pinData": {}
+}

@@ -1,0 +1,163 @@
+{
+ "id": "pp19labZ07000000",
+ "name": "Z07 · Stock bajo mínimo → orden de compra al proveedor (lab)",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "z07",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "id": "5986f9e9-c633-4307-923e-2e434b2ad83d",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "webhookId": "87aabf68-341c-42a5-b431-317379c6e3a0"
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json.body || {};\nif (Number(b.stock) >= Number(b.min)) return [];\nreturn [{ json: { to: b.supplier_email, subject: 'Orden de compra ' + b.sku, text: 'Por favor envíen ' + (Number(b.min) * 2 - Number(b.stock)) + ' unidades de ' + b.sku + '.' } }];"
+   },
+   "id": "88bbfcd1-646c-416e-b83a-0208fc355fc2",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://mock:8000/approval",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ zap: 'Z07', preview: $('Prepare').first().json, resumeUrl: $execution.resumeUrl }) }}",
+    "options": {}
+   },
+   "id": "6ecfe1e3-96c8-491d-bfae-9929b18a718d",
+   "name": "Pedir aprobación",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    440,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "resume": "webhook",
+    "options": {}
+   },
+   "id": "39674011-2b5f-4e99-b640-66ab8a272363",
+   "name": "Esperar aprobación",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    660,
+    0
+   ],
+   "webhookId": "d3555f28-2b91-4329-90a3-2aac561b5bcd"
+  },
+  {
+   "parameters": {
+    "jsCode": "const q = $input.first().json.query || {};\nif (q.approved !== 'true') return [];\nreturn [{ json: $('Prepare').first().json }];"
+   },
+   "id": "504e01b0-2d85-42ce-bd29-7beef8b5fad1",
+   "name": "Solo si aprobado",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    880,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://mock:8000/gmail",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ to: $('Prepare').first().json.to, subject: $('Prepare').first().json.subject, body: $('Prepare').first().json.text }) }}",
+    "options": {}
+   },
+   "id": "d7f37af6-f759-440c-842b-564a711a5f73",
+   "name": "Enviar a gmail",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1100,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "Pedir aprobación",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pedir aprobación": {
+   "main": [
+    [
+     {
+      "node": "Esperar aprobación",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Esperar aprobación": {
+   "main": [
+    [
+     {
+      "node": "Solo si aprobado",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Solo si aprobado": {
+   "main": [
+    [
+     {
+      "node": "Enviar a gmail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "pp19labZ00errors"
+ },
+ "pinData": {}
+}

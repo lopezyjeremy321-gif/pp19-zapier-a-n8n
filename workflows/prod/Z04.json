@@ -1,0 +1,145 @@
+{
+ "name": "Z04 · Cliente nuevo → correo de bienvenida",
+ "nodes": [
+  {
+   "parameters": {},
+   "id": "803aa39b-574a-424d-b7b6-05066b2249e8",
+   "name": "Shopify: New Customer",
+   "type": "n8n-nodes-base.shopifyTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "notes": "Configurar credenciales del cliente en n8n (nunca en el repositorio)."
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json || {};\nconst name = String(b.name || '').split(' ')[0];\nreturn [{ json: { to: b.email, subject: 'Bienvenido a Ferretería Los Alcarrizos', text: 'Hola ' + name + ', gracias por su primera compra.' } }];"
+   },
+   "id": "708c53ea-5039-4c2b-8a34-1587483050f0",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {},
+   "id": "5efd79be-d8ff-4900-aca9-ba13b6615793",
+   "name": "Pedir aprobación (Slack/Telegram con enlace)",
+   "type": "n8n-nodes-base.slack",
+   "typeVersion": 2.2,
+   "position": [
+    440,
+    0
+   ],
+   "notes": "Mensaje al responsable con vista previa y el enlace {{$execution.resumeUrl}}?approved=true"
+  },
+  {
+   "parameters": {
+    "resume": "webhook",
+    "options": {}
+   },
+   "id": "632ef582-ff8c-42e7-8e02-018cf6fc6423",
+   "name": "Esperar aprobación",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    660,
+    0
+   ],
+   "webhookId": "c88a111f-e9e4-4c90-89e8-17ca1704818b"
+  },
+  {
+   "parameters": {
+    "jsCode": "const q = $input.first().json.query || {};\nif (q.approved !== 'true') return [];\nreturn [{ json: $('Prepare').first().json }];"
+   },
+   "id": "f98a79a5-57f1-40ae-a888-2b72228eabd5",
+   "name": "Solo si aprobado",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    880,
+    0
+   ]
+  },
+  {
+   "parameters": {},
+   "id": "935fac66-9b09-4a09-9429-58de6132ffd6",
+   "name": "gmail",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 1,
+   "position": [
+    1100,
+    0
+   ],
+   "notes": "Plantilla: completar recurso y operación al instalar para el cliente."
+  }
+ ],
+ "connections": {
+  "Shopify: New Customer": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "Pedir aprobación (Slack/Telegram con enlace)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pedir aprobación (Slack/Telegram con enlace)": {
+   "main": [
+    [
+     {
+      "node": "Esperar aprobación",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Esperar aprobación": {
+   "main": [
+    [
+     {
+      "node": "Solo si aprobado",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Solo si aprobado": {
+   "main": [
+    [
+     {
+      "node": "gmail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "(id del flujo de alertas del cliente)"
+ },
+ "pinData": {}
+}

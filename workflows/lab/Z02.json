@@ -1,0 +1,84 @@
+{
+ "id": "pp19labZ02000000",
+ "name": "Z02 · Pedido de la tienda → hoja de ventas (lab)",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "z02",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "id": "a2946449-2fd0-47eb-b452-14caad946a35",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "webhookId": "5871e7b0-0758-4933-afe5-0e7f7b6dfbca"
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json.body || {};\nreturn [{ json: { order_id: b.order_id, total: Number(b.total) } }];"
+   },
+   "id": "d274f932-1fac-4d0f-9389-8843b92f491a",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://mock:8000/sheets",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ sheet: 'ventas', row: [$('Prepare').first().json.order_id, $('Prepare').first().json.total] }) }}",
+    "options": {}
+   },
+   "id": "fd1d22c4-f8c7-4ba1-b7f5-8ef57c04d23d",
+   "name": "Enviar a sheets",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    440,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "Enviar a sheets",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "pp19labZ00errors"
+ },
+ "pinData": {}
+}

@@ -1,0 +1,163 @@
+{
+ "id": "pp19labZ04000000",
+ "name": "Z04 · Cliente nuevo → correo de bienvenida (lab)",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "z04",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "id": "216dec35-82ed-4b15-87d6-bfa2946e77f1",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "webhookId": "aee6f26b-9285-465d-8f5f-6d9b91daffe5"
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json.body || {};\nconst name = String(b.name || '').split(' ')[0];\nreturn [{ json: { to: b.email, subject: 'Bienvenido a Ferretería Los Alcarrizos', text: 'Hola ' + name + ', gracias por su primera compra.' } }];"
+   },
+   "id": "3213225e-ac0c-4578-9ba5-711b32ad32c9",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://mock:8000/approval",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ zap: 'Z04', preview: $('Prepare').first().json, resumeUrl: $execution.resumeUrl }) }}",
+    "options": {}
+   },
+   "id": "3c256424-5651-44cd-a1a1-1d6469559b85",
+   "name": "Pedir aprobación",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    440,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "resume": "webhook",
+    "options": {}
+   },
+   "id": "cab48c05-1ba6-4b37-9460-36abbe6bcc19",
+   "name": "Esperar aprobación",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    660,
+    0
+   ],
+   "webhookId": "8b368a4a-417f-43fa-8879-3fdba3d2c611"
+  },
+  {
+   "parameters": {
+    "jsCode": "const q = $input.first().json.query || {};\nif (q.approved !== 'true') return [];\nreturn [{ json: $('Prepare').first().json }];"
+   },
+   "id": "92f37551-86a8-4389-9b24-21a54c0ab9f3",
+   "name": "Solo si aprobado",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    880,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://mock:8000/gmail",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ to: $('Prepare').first().json.to, subject: $('Prepare').first().json.subject, body: $('Prepare').first().json.text }) }}",
+    "options": {}
+   },
+   "id": "bffc9718-9ac8-462b-bd6d-9f4dde493120",
+   "name": "Enviar a gmail",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1100,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "Pedir aprobación",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pedir aprobación": {
+   "main": [
+    [
+     {
+      "node": "Esperar aprobación",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Esperar aprobación": {
+   "main": [
+    [
+     {
+      "node": "Solo si aprobado",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Solo si aprobado": {
+   "main": [
+    [
+     {
+      "node": "Enviar a gmail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "pp19labZ00errors"
+ },
+ "pinData": {}
+}

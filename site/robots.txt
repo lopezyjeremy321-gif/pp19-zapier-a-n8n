@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pp19-zapier-a-n8n.vercel.app/sitemap.xml

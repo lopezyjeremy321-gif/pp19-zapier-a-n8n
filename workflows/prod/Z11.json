@@ -1,0 +1,95 @@
+{
+ "name": "Z11 · Factura de proveedor por correo → Drive + hoja",
+ "nodes": [
+  {
+   "parameters": {},
+   "id": "94eafdb1-ea8f-44b2-8d70-f8bf731dff7d",
+   "name": "Gmail: New Attachment",
+   "type": "n8n-nodes-base.gmailTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "notes": "Configurar credenciales del cliente en n8n (nunca en el repositorio)."
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json || {};\nreturn [{ json: { filename: b.filename, supplier: b.supplier } }];"
+   },
+   "id": "891a67d8-74b2-42f5-83c8-86e368623771",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {},
+   "id": "0107007b-360d-4cb5-aeda-da1aad2aa246",
+   "name": "drive",
+   "type": "n8n-nodes-base.googleDrive",
+   "typeVersion": 1,
+   "position": [
+    440,
+    0
+   ],
+   "notes": "Plantilla: completar recurso y operación al instalar para el cliente."
+  },
+  {
+   "parameters": {},
+   "id": "6136bc21-a755-4a6c-8d3c-d3999872c745",
+   "name": "sheets",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 1,
+   "position": [
+    660,
+    0
+   ],
+   "notes": "Plantilla: completar recurso y operación al instalar para el cliente."
+  }
+ ],
+ "connections": {
+  "Gmail: New Attachment": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "drive",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "drive": {
+   "main": [
+    [
+     {
+      "node": "sheets",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "(id del flujo de alertas del cliente)"
+ },
+ "pinData": {}
+}

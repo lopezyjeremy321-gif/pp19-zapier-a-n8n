@@ -1,0 +1,72 @@
+{
+ "name": "Z03 · Factura pagada → aviso en Slack",
+ "nodes": [
+  {
+   "parameters": {},
+   "id": "18df504e-0c9a-4d21-a25e-8849cd072c8d",
+   "name": "QuickBooks Online: New Payment",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "notes": "Configurar credenciales del cliente en n8n (nunca en el repositorio)."
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json || {};\nreturn [{ json: { invoice: b.invoice, amount: String(b.amount) } }];"
+   },
+   "id": "3f455e25-94e7-465d-9511-8ecba369c108",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {},
+   "id": "87d257e2-9063-454b-936e-3c3164cfa8b5",
+   "name": "slack",
+   "type": "n8n-nodes-base.slack",
+   "typeVersion": 1,
+   "position": [
+    440,
+    0
+   ],
+   "notes": "Plantilla: completar recurso y operación al instalar para el cliente."
+  }
+ ],
+ "connections": {
+  "QuickBooks Online: New Payment": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "slack",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "(id del flujo de alertas del cliente)"
+ },
+ "pinData": {}
+}

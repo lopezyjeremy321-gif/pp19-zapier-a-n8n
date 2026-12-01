@@ -1,0 +1,72 @@
+{
+ "name": "Z01 · Formulario web → contacto en CRM",
+ "nodes": [
+  {
+   "parameters": {},
+   "id": "50fb1f4b-7674-4caf-93b9-b6d63ebfe4af",
+   "name": "Typeform: New Entry",
+   "type": "n8n-nodes-base.typeformTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "notes": "Configurar credenciales del cliente en n8n (nunca en el repositorio)."
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json || {};\nreturn [{ json: { email: String(b.email || '').trim().toLowerCase(), name: String(b.name || '').trim().split(/\\s+/).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ') } }];"
+   },
+   "id": "5ace38b7-0bc0-4093-b3ff-db32f2e2c083",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {},
+   "id": "5feec942-b211-4227-b771-9573c2b4de5d",
+   "name": "hubspot",
+   "type": "n8n-nodes-base.hubspot",
+   "typeVersion": 1,
+   "position": [
+    440,
+    0
+   ],
+   "notes": "Plantilla: completar recurso y operación al instalar para el cliente."
+  }
+ ],
+ "connections": {
+  "Typeform: New Entry": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "hubspot",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "(id del flujo de alertas del cliente)"
+ },
+ "pinData": {}
+}

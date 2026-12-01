@@ -1,0 +1,95 @@
+{
+ "name": "Z10 · Reembolso → hoja + Slack",
+ "nodes": [
+  {
+   "parameters": {},
+   "id": "a1d48671-56e4-47b2-a6c6-e3f83358bdfb",
+   "name": "Shopify: New Refund",
+   "type": "n8n-nodes-base.shopifyTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "notes": "Configurar credenciales del cliente en n8n (nunca en el repositorio)."
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json || {};\nreturn [{ json: { refund_id: b.refund_id, amount: Number(b.amount) } }];"
+   },
+   "id": "1366901c-c45d-4e9b-95fc-af35a851aee7",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {},
+   "id": "9fdd4c15-0ce4-4c14-8784-1d47aa781a58",
+   "name": "sheets",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 1,
+   "position": [
+    440,
+    0
+   ],
+   "notes": "Plantilla: completar recurso y operación al instalar para el cliente."
+  },
+  {
+   "parameters": {},
+   "id": "e09efa03-df02-4e31-b348-a000d32bbfcc",
+   "name": "slack",
+   "type": "n8n-nodes-base.slack",
+   "typeVersion": 1,
+   "position": [
+    660,
+    0
+   ],
+   "notes": "Plantilla: completar recurso y operación al instalar para el cliente."
+  }
+ ],
+ "connections": {
+  "Shopify: New Refund": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "sheets",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "sheets": {
+   "main": [
+    [
+     {
+      "node": "slack",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "(id del flujo de alertas del cliente)"
+ },
+ "pinData": {}
+}

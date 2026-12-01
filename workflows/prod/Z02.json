@@ -1,0 +1,72 @@
+{
+ "name": "Z02 · Pedido de la tienda → hoja de ventas",
+ "nodes": [
+  {
+   "parameters": {},
+   "id": "e5765401-02ef-4da0-9fef-e60bed2adca1",
+   "name": "Shopify: New Order",
+   "type": "n8n-nodes-base.shopifyTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "notes": "Configurar credenciales del cliente en n8n (nunca en el repositorio)."
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json || {};\nreturn [{ json: { order_id: b.order_id, total: Number(b.total) } }];"
+   },
+   "id": "1acf55a7-37fb-4fb9-9b87-58145d5ffc12",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {},
+   "id": "7ee5b163-ffd0-4d49-a1c2-9fd1c0334f9c",
+   "name": "sheets",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 1,
+   "position": [
+    440,
+    0
+   ],
+   "notes": "Plantilla: completar recurso y operación al instalar para el cliente."
+  }
+ ],
+ "connections": {
+  "Shopify: New Order": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "sheets",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "(id del flujo de alertas del cliente)"
+ },
+ "pinData": {}
+}

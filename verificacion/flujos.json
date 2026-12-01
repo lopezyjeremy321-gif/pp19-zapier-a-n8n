@@ -1,0 +1,76 @@
+{
+  "level1": {
+    "passed": 13,
+    "total": 13,
+    "detail": [
+      {
+        "flow": "Z00",
+        "ok": true,
+        "problems": []
+      },
+      {
+        "flow": "Z01",
+        "ok": true,
+        "problems": []
+      },
+      {
+        "flow": "Z02",
+        "ok": true,
+        "problems": []
+      },
+      {
+        "flow": "Z03",
+        "ok": true,
+        "problems": []
+      },
+      {
+        "flow": "Z04",
+        "ok": true,
+        "problems": []
+      },
+      {
+        "flow": "Z05",
+        "ok": true,
+        "problems": []
+      },
+      {
+        "flow": "Z06",
+        "ok": true,
+        "problems": []
+      },
+      {
+        "flow": "Z07",
+        "ok": true,
+        "problems": []
+      },
+      {
+        "flow": "Z08",
+        "ok": true,
+        "problems": []
+      },
+      {
+        "flow": "Z09",
+        "ok": true,
+        "problems": []
+      },
+      {
+        "flow": "Z10",
+        "ok": true,
+        "problems": []
+      },
+      {
+        "flow": "Z11",
+        "ok": true,
+        "problems": []
+      },
+      {
+        "flow": "Z12",
+        "ok": true,
+        "problems": []
+      }
+    ]
+  },
+  "level2": {
+    "skipped": "Docker no responde en esta máquina; solo se ejecutó el nivel 1."
+  }
+}

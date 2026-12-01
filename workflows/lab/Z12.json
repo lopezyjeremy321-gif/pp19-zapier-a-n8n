@@ -1,0 +1,84 @@
+{
+ "id": "pp19labZ12000000",
+ "name": "Z12 · Copia semanal de las hojas → Drive (lab)",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "z12",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "id": "395f3d1a-e2a7-4546-a6cd-75947f3d314b",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "webhookId": "048974f3-c192-48fe-ba95-68add95367d6"
+  },
+  {
+   "parameters": {
+    "jsCode": "return [{ json: { file: 'respaldo-' + new Date().toISOString().slice(0, 10) + '.csv' } }];"
+   },
+   "id": "6f6d963b-b1bb-49cc-9fc4-f6303d9eec84",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://mock:8000/drive",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ folder: 'Respaldos', file: $('Prepare').first().json.file }) }}",
+    "options": {}
+   },
+   "id": "a8ce15e8-c83a-4498-bdd1-3cb395934f08",
+   "name": "Enviar a drive",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    440,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "Enviar a drive",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "pp19labZ00errors"
+ },
+ "pinData": {}
+}

@@ -1,0 +1,53 @@
+{
+ "id": "pp19labZ00errors",
+ "name": "Z00 · Alertas de error (lab)",
+ "nodes": [
+  {
+   "parameters": {},
+   "id": "9390b088-3add-4824-b3e4-668b462a19c0",
+   "name": "Error Trigger",
+   "type": "n8n-nodes-base.errorTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://mock:8000/alerts",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ workflow: $json.workflow.name, error: ($json.execution.error || {}).message || 'error' }) }}",
+    "options": {}
+   },
+   "id": "ebcaac1a-ab5b-40e8-8ec3-93675d406716",
+   "name": "Alertar",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    220,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Error Trigger": {
+   "main": [
+    [
+     {
+      "node": "Alertar",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {}
+}

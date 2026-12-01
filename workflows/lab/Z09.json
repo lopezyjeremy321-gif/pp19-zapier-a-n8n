@@ -1,0 +1,84 @@
+{
+ "id": "pp19labZ09000000",
+ "name": "Z09 · Reseña nueva en Google → aviso en Slack (lab)",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "z09",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "id": "592d7982-36b7-416c-906a-cd7c3f053f45",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "webhookId": "55d32885-7d7f-4799-9e7b-c742ce0de477"
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json.body || {};\nreturn [{ json: { rating: Number(b.rating), text: String(b.text || '') } }];"
+   },
+   "id": "7fba1aa8-7d9c-4a34-b4cb-03b804a9478c",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://mock:8000/slack",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ channel: '#resenas', text: 'Reseña nueva (' + $('Prepare').first().json.rating + ' estrellas): ' + $('Prepare').first().json.text }) }}",
+    "options": {}
+   },
+   "id": "07af8e93-9f29-4e10-afbf-f69e4a36c330",
+   "name": "Enviar a slack",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    440,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "Enviar a slack",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "pp19labZ00errors"
+ },
+ "pinData": {}
+}

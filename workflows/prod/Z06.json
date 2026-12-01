@@ -1,0 +1,72 @@
+{
+ "name": "Z06 · Resumen diario de ventas → correo al dueño",
+ "nodes": [
+  {
+   "parameters": {},
+   "id": "5e7027f5-cc62-4d29-a082-7840f0382e67",
+   "name": "Schedule: Every Day",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "notes": "Configurar credenciales del cliente en n8n (nunca en el repositorio)."
+  },
+  {
+   "parameters": {
+    "jsCode": "const s = ($input.first().json || {}).sales || [];\nconst total = s.reduce((a, x) => a + Number(x.total || 0), 0);\nreturn [{ json: { count: s.length, total: Math.round(total * 100) / 100 } }];"
+   },
+   "id": "f6c28081-4a0f-4b73-b0ff-af8e0898bb69",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {},
+   "id": "962f16ec-5054-4e93-8dcc-43d163f36d5c",
+   "name": "gmail-interno",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 1,
+   "position": [
+    440,
+    0
+   ],
+   "notes": "Plantilla: completar recurso y operación al instalar para el cliente."
+  }
+ ],
+ "connections": {
+  "Schedule: Every Day": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "gmail-interno",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "(id del flujo de alertas del cliente)"
+ },
+ "pinData": {}
+}

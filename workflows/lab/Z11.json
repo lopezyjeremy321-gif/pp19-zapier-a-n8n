@@ -1,0 +1,113 @@
+{
+ "id": "pp19labZ11000000",
+ "name": "Z11 · Factura de proveedor por correo → Drive + hoja (lab)",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "z11",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "id": "8d537921-d666-4f6c-a271-3dd40da60de8",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "webhookId": "3bc700e5-97fd-4920-a3f3-ec81ca9cb72d"
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json.body || {};\nreturn [{ json: { filename: b.filename, supplier: b.supplier } }];"
+   },
+   "id": "467f6e47-dd6b-445d-bd2d-1e49bccecb46",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://mock:8000/drive",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ folder: 'Facturas proveedores', file: $('Prepare').first().json.filename }) }}",
+    "options": {}
+   },
+   "id": "c4dfdda5-de79-4358-94df-e3bfc01c706e",
+   "name": "Enviar a drive",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    440,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://mock:8000/sheets",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ sheet: 'facturas', row: [$('Prepare').first().json.supplier, $('Prepare').first().json.filename] }) }}",
+    "options": {}
+   },
+   "id": "37268175-7f3d-45a2-9ac1-00dbbd211afb",
+   "name": "Enviar a sheets",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    660,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "Enviar a drive",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Enviar a drive": {
+   "main": [
+    [
+     {
+      "node": "Enviar a sheets",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "pp19labZ00errors"
+ },
+ "pinData": {}
+}

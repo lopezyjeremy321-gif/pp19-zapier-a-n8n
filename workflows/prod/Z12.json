@@ -1,0 +1,72 @@
+{
+ "name": "Z12 · Copia semanal de las hojas → Drive",
+ "nodes": [
+  {
+   "parameters": {},
+   "id": "a63749ce-4b71-4668-a42b-3da48144062f",
+   "name": "Schedule: Every Week",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "notes": "Configurar credenciales del cliente en n8n (nunca en el repositorio)."
+  },
+  {
+   "parameters": {
+    "jsCode": "return [{ json: { file: 'respaldo-' + new Date().toISOString().slice(0, 10) + '.csv' } }];"
+   },
+   "id": "04b33a9e-20e5-4284-8e28-61183fa78139",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {},
+   "id": "eb35fc83-89c7-437f-8f66-2ad45200024b",
+   "name": "drive",
+   "type": "n8n-nodes-base.googleDrive",
+   "typeVersion": 1,
+   "position": [
+    440,
+    0
+   ],
+   "notes": "Plantilla: completar recurso y operación al instalar para el cliente."
+  }
+ ],
+ "connections": {
+  "Schedule: Every Week": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "drive",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "(id del flujo de alertas del cliente)"
+ },
+ "pinData": {}
+}

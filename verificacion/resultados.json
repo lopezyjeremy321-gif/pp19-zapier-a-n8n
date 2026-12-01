@@ -1,0 +1,124 @@
+{
+  "flows": {
+    "level1": {
+      "passed": 13,
+      "total": 13,
+      "detail": [
+        {
+          "flow": "Z00",
+          "ok": true,
+          "problems": []
+        },
+        {
+          "flow": "Z01",
+          "ok": true,
+          "problems": []
+        },
+        {
+          "flow": "Z02",
+          "ok": true,
+          "problems": []
+        },
+        {
+          "flow": "Z03",
+          "ok": true,
+          "problems": []
+        },
+        {
+          "flow": "Z04",
+          "ok": true,
+          "problems": []
+        },
+        {
+          "flow": "Z05",
+          "ok": true,
+          "problems": []
+        },
+        {
+          "flow": "Z06",
+          "ok": true,
+          "problems": []
+        },
+        {
+          "flow": "Z07",
+          "ok": true,
+          "problems": []
+        },
+        {
+          "flow": "Z08",
+          "ok": true,
+          "problems": []
+        },
+        {
+          "flow": "Z09",
+          "ok": true,
+          "problems": []
+        },
+        {
+          "flow": "Z10",
+          "ok": true,
+          "problems": []
+        },
+        {
+          "flow": "Z11",
+          "ok": true,
+          "problems": []
+        },
+        {
+          "flow": "Z12",
+          "ok": true,
+          "problems": []
+        }
+      ]
+    },
+    "level2": {
+      "skipped": "Docker no responde en esta máquina; solo se ejecutó el nivel 1."
+    }
+  },
+  "server_scripts": {
+    "syntax:harden.sh": true,
+    "syntax:backup.sh": true,
+    "syntax:restore-test.sh": true,
+    "syntax:audit.sh": true,
+    "harden_dry_run": true,
+    "harden_rejects_bad_key": true,
+    "backup_dry_run_encrypts": true,
+    "restore_dry_run": true
+  },
+  "axe": {
+    "/ light": [],
+    "/ dark": [],
+    "/es/ light": [],
+    "/es/ dark": []
+  },
+  "calculator": {
+    "factura_40_mant_49": {
+      "expected": "bad",
+      "got": "bad",
+      "text": "NO MIGRES TODAVÍA"
+    },
+    "factura_103_sin_mant": {
+      "expected": "good",
+      "got": "good",
+      "text": "CONVIENE"
+    },
+    "factura_103_mant_49": {
+      "expected": "warn",
+      "got": "warn",
+      "text": "DUDOSO"
+    },
+    "factura_400_mant_99": {
+      "expected": "good",
+      "got": "good",
+      "text": "CONVIENE"
+    }
+  },
+  "summary": {
+    "flows_logic": "13/13",
+    "n8n_real": null,
+    "n8n_extra": null,
+    "scripts": "8/8",
+    "axe": 0,
+    "calculator": "4/4"
+  }
+}

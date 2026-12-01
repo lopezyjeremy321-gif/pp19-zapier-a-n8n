@@ -1,0 +1,72 @@
+{
+ "name": "Z09 · Reseña nueva en Google → aviso en Slack",
+ "nodes": [
+  {
+   "parameters": {},
+   "id": "c41ed125-0b81-4cd7-a6bb-3f47038581be",
+   "name": "Google Business Profile: New Review",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "notes": "Configurar credenciales del cliente en n8n (nunca en el repositorio)."
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json || {};\nreturn [{ json: { rating: Number(b.rating), text: String(b.text || '') } }];"
+   },
+   "id": "4e98dab4-35d6-4a2b-bd5c-8f8d8d409e07",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {},
+   "id": "71594a18-0519-41c8-9e55-189b91199181",
+   "name": "slack",
+   "type": "n8n-nodes-base.slack",
+   "typeVersion": 1,
+   "position": [
+    440,
+    0
+   ],
+   "notes": "Plantilla: completar recurso y operación al instalar para el cliente."
+  }
+ ],
+ "connections": {
+  "Google Business Profile: New Review": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "slack",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "(id del flujo de alertas del cliente)"
+ },
+ "pinData": {}
+}

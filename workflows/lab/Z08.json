@@ -1,0 +1,163 @@
+{
+ "id": "pp19labZ08000000",
+ "name": "Z08 · Entrega agendada → SMS al cliente (lab)",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "z08",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "id": "d289fd7b-5691-44ac-836b-574cf5206e82",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "webhookId": "3f34ebe0-40b3-4237-942a-85b613c9ad0a"
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json.body || {};\nreturn [{ json: { phone: b.phone, text: 'Ferretería Los Alcarrizos: su entrega está agendada para ' + b.date + '.' } }];"
+   },
+   "id": "5d455249-a4a0-42c9-9e82-603c74f10286",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://mock:8000/approval",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ zap: 'Z08', preview: $('Prepare').first().json, resumeUrl: $execution.resumeUrl }) }}",
+    "options": {}
+   },
+   "id": "8c54b957-4e1e-49df-9779-2538657fc6c9",
+   "name": "Pedir aprobación",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    440,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "resume": "webhook",
+    "options": {}
+   },
+   "id": "eb204c65-ffa4-4101-9a0b-6fba7b8a8c84",
+   "name": "Esperar aprobación",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    660,
+    0
+   ],
+   "webhookId": "0075cd0c-f350-46ef-a5ee-4413382c1d9a"
+  },
+  {
+   "parameters": {
+    "jsCode": "const q = $input.first().json.query || {};\nif (q.approved !== 'true') return [];\nreturn [{ json: $('Prepare').first().json }];"
+   },
+   "id": "9e57b10d-3670-4b4c-8fc3-ea6254f47ede",
+   "name": "Solo si aprobado",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    880,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://mock:8000/twilio",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ to: $('Prepare').first().json.phone, body: $('Prepare').first().json.text }) }}",
+    "options": {}
+   },
+   "id": "d723dca9-029a-4ed4-a82b-4e1c728acc89",
+   "name": "Enviar a twilio",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1100,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "Pedir aprobación",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pedir aprobación": {
+   "main": [
+    [
+     {
+      "node": "Esperar aprobación",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Esperar aprobación": {
+   "main": [
+    [
+     {
+      "node": "Solo si aprobado",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Solo si aprobado": {
+   "main": [
+    [
+     {
+      "node": "Enviar a twilio",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "pp19labZ00errors"
+ },
+ "pinData": {}
+}

@@ -1,0 +1,19 @@
+{
+  "client": "Ferretería Los Alcarrizos (demo)",
+  "note": "Inventario ficticio con la forma de los Zaps reales de una pyme. Los volúmenes salen del historial de tareas del cliente demo.",
+  "zapier_monthly_bill_usd": 103.5,
+  "zaps": [
+    {"id": "Z01", "title": "Formulario web → contacto en CRM", "trigger": {"app": "Typeform", "event": "New Entry"}, "steps": [{"app": "Formatter", "action": "Text"}, {"app": "HubSpot", "action": "Create Contact"}], "runs_per_month": 180},
+    {"id": "Z02", "title": "Pedido de la tienda → hoja de ventas", "trigger": {"app": "Shopify", "event": "New Order"}, "steps": [{"app": "Google Sheets", "action": "Create Row"}], "runs_per_month": 620},
+    {"id": "Z03", "title": "Factura pagada → aviso en Slack", "trigger": {"app": "QuickBooks Online", "event": "New Payment"}, "steps": [{"app": "Slack", "action": "Send Channel Message"}], "runs_per_month": 240},
+    {"id": "Z04", "title": "Cliente nuevo → correo de bienvenida", "trigger": {"app": "Shopify", "event": "New Customer"}, "steps": [{"app": "Gmail", "action": "Send Email"}], "runs_per_month": 150, "sends_to_third_party": true},
+    {"id": "Z05", "title": "Inventario bajo → alerta interna", "trigger": {"app": "Schedule", "event": "Every Day"}, "steps": [{"app": "Google Sheets", "action": "Lookup Rows"}, {"app": "Filter", "action": "Only continue if"}, {"app": "Slack", "action": "Send Channel Message"}], "runs_per_month": 30},
+    {"id": "Z06", "title": "Resumen diario de ventas → correo al dueño", "trigger": {"app": "Schedule", "event": "Every Day"}, "steps": [{"app": "Google Sheets", "action": "Lookup Rows"}, {"app": "Formatter", "action": "Numbers"}, {"app": "Gmail", "action": "Send Email"}], "runs_per_month": 30},
+    {"id": "Z07", "title": "Stock bajo mínimo → orden de compra al proveedor", "trigger": {"app": "Google Sheets", "event": "Updated Row"}, "steps": [{"app": "Filter", "action": "Only continue if"}, {"app": "Gmail", "action": "Send Email"}], "runs_per_month": 45, "sends_to_third_party": true},
+    {"id": "Z08", "title": "Entrega agendada → SMS al cliente", "trigger": {"app": "Google Calendar", "event": "New Event"}, "steps": [{"app": "Twilio", "action": "Send SMS"}], "runs_per_month": 210, "sends_to_third_party": true},
+    {"id": "Z09", "title": "Reseña nueva en Google → aviso en Slack", "trigger": {"app": "Google Business Profile", "event": "New Review"}, "steps": [{"app": "Slack", "action": "Send Channel Message"}], "runs_per_month": 25},
+    {"id": "Z10", "title": "Reembolso → hoja + Slack", "trigger": {"app": "Shopify", "event": "New Refund"}, "steps": [{"app": "Google Sheets", "action": "Create Row"}, {"app": "Slack", "action": "Send Channel Message"}], "runs_per_month": 18},
+    {"id": "Z11", "title": "Factura de proveedor por correo → Drive + hoja", "trigger": {"app": "Gmail", "event": "New Attachment"}, "steps": [{"app": "Google Drive", "action": "Upload File"}, {"app": "Google Sheets", "action": "Create Row"}], "runs_per_month": 60},
+    {"id": "Z12", "title": "Copia semanal de las hojas → Drive", "trigger": {"app": "Schedule", "event": "Every Week"}, "steps": [{"app": "Google Sheets", "action": "Get Many Rows"}, {"app": "Formatter", "action": "Utilities"}, {"app": "Google Drive", "action": "Upload File"}], "runs_per_month": 4}
+  ]
+}

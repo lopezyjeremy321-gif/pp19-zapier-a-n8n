@@ -1,0 +1,84 @@
+{
+ "id": "pp19labZ01000000",
+ "name": "Z01 · Formulario web → contacto en CRM (lab)",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "z01",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "id": "6a5ac1fc-1cbf-45d8-9a8b-3aaeef5d34e7",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "webhookId": "f8955f69-f9ae-451f-afb5-52a5ab7d7949"
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json.body || {};\nreturn [{ json: { email: String(b.email || '').trim().toLowerCase(), name: String(b.name || '').trim().split(/\\s+/).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ') } }];"
+   },
+   "id": "68557030-3fb2-417b-a35a-02ae9427c414",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://mock:8000/hubspot",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ email: $('Prepare').first().json.email, firstname: $('Prepare').first().json.name }) }}",
+    "options": {}
+   },
+   "id": "dcdd1dc4-ca32-4028-bd87-13e90a0b57d2",
+   "name": "Enviar a hubspot",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    440,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "Enviar a hubspot",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "pp19labZ00errors"
+ },
+ "pinData": {}
+}

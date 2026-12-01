@@ -1,0 +1,113 @@
+{
+ "id": "pp19labZ10000000",
+ "name": "Z10 · Reembolso → hoja + Slack (lab)",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "z10",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "id": "a95c5e39-a5c4-4032-9ce3-f411aeac67b1",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "webhookId": "2823384d-88fe-420b-909f-93abb8ead802"
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json.body || {};\nreturn [{ json: { refund_id: b.refund_id, amount: Number(b.amount) } }];"
+   },
+   "id": "2f5f0142-e6c8-40bb-b0d6-fc6d85284eb4",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://mock:8000/sheets",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ sheet: 'reembolsos', row: [$('Prepare').first().json.refund_id, $('Prepare').first().json.amount] }) }}",
+    "options": {}
+   },
+   "id": "01402681-da97-4207-b882-46306c33039e",
+   "name": "Enviar a sheets",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    440,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://mock:8000/slack",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ channel: '#ventas', text: 'Reembolso ' + $('Prepare').first().json.refund_id + ': $' + $('Prepare').first().json.amount }) }}",
+    "options": {}
+   },
+   "id": "c6d883dd-b757-4bdd-8e20-7c6b7cfe8aa9",
+   "name": "Enviar a slack",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    660,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "Enviar a sheets",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Enviar a sheets": {
+   "main": [
+    [
+     {
+      "node": "Enviar a slack",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "pp19labZ00errors"
+ },
+ "pinData": {}
+}

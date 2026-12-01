@@ -1,0 +1,145 @@
+{
+ "name": "Z07 · Stock bajo mínimo → orden de compra al proveedor",
+ "nodes": [
+  {
+   "parameters": {},
+   "id": "2978b284-91ee-4b53-9b5e-74120065e061",
+   "name": "Google Sheets: Updated Row",
+   "type": "n8n-nodes-base.googleSheetsTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "notes": "Configurar credenciales del cliente en n8n (nunca en el repositorio)."
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json || {};\nif (Number(b.stock) >= Number(b.min)) return [];\nreturn [{ json: { to: b.supplier_email, subject: 'Orden de compra ' + b.sku, text: 'Por favor envíen ' + (Number(b.min) * 2 - Number(b.stock)) + ' unidades de ' + b.sku + '.' } }];"
+   },
+   "id": "19a140ed-75e5-4699-9742-2ee0b64fcfea",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {},
+   "id": "a4023cfc-5494-41c5-afae-dcc1599ae377",
+   "name": "Pedir aprobación (Slack/Telegram con enlace)",
+   "type": "n8n-nodes-base.slack",
+   "typeVersion": 2.2,
+   "position": [
+    440,
+    0
+   ],
+   "notes": "Mensaje al responsable con vista previa y el enlace {{$execution.resumeUrl}}?approved=true"
+  },
+  {
+   "parameters": {
+    "resume": "webhook",
+    "options": {}
+   },
+   "id": "59b8abd6-0424-416a-9ed9-33d2ad60ebcd",
+   "name": "Esperar aprobación",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    660,
+    0
+   ],
+   "webhookId": "cd8a0e84-4f94-4a76-ac57-ade6580a4791"
+  },
+  {
+   "parameters": {
+    "jsCode": "const q = $input.first().json.query || {};\nif (q.approved !== 'true') return [];\nreturn [{ json: $('Prepare').first().json }];"
+   },
+   "id": "a6a485b0-540b-4bef-85b6-4393750a595f",
+   "name": "Solo si aprobado",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    880,
+    0
+   ]
+  },
+  {
+   "parameters": {},
+   "id": "96c13e2a-4759-4380-a16f-a1978d442d0c",
+   "name": "gmail",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 1,
+   "position": [
+    1100,
+    0
+   ],
+   "notes": "Plantilla: completar recurso y operación al instalar para el cliente."
+  }
+ ],
+ "connections": {
+  "Google Sheets: Updated Row": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "Pedir aprobación (Slack/Telegram con enlace)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pedir aprobación (Slack/Telegram con enlace)": {
+   "main": [
+    [
+     {
+      "node": "Esperar aprobación",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Esperar aprobación": {
+   "main": [
+    [
+     {
+      "node": "Solo si aprobado",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Solo si aprobado": {
+   "main": [
+    [
+     {
+      "node": "gmail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "(id del flujo de alertas del cliente)"
+ },
+ "pinData": {}
+}

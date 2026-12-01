@@ -1,0 +1,72 @@
+{
+ "name": "Z05 · Inventario bajo → alerta interna",
+ "nodes": [
+  {
+   "parameters": {},
+   "id": "f22768fe-39ac-43f3-852c-29da74228462",
+   "name": "Schedule: Every Day",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "notes": "Configurar credenciales del cliente en n8n (nunca en el repositorio)."
+  },
+  {
+   "parameters": {
+    "jsCode": "const items = ($input.first().json || {}).items || [];\nconst low = items.filter(i => Number(i.stock) < Number(i.min));\nif (!low.length) return [];\nreturn [{ json: { low } }];"
+   },
+   "id": "7e7a435c-8ece-4a35-829d-e9ad4c1496de",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {},
+   "id": "b7ab452a-1094-4482-9c17-0aecd5258b89",
+   "name": "slack",
+   "type": "n8n-nodes-base.slack",
+   "typeVersion": 1,
+   "position": [
+    440,
+    0
+   ],
+   "notes": "Plantilla: completar recurso y operación al instalar para el cliente."
+  }
+ ],
+ "connections": {
+  "Schedule: Every Day": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "slack",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "(id del flujo de alertas del cliente)"
+ },
+ "pinData": {}
+}

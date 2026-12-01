@@ -1,0 +1,84 @@
+{
+ "id": "pp19labZ05000000",
+ "name": "Z05 · Inventario bajo → alerta interna (lab)",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "z05",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "id": "2df925b6-c56d-40d6-9ef8-7cca9ac22200",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "webhookId": "a1cfe4a6-50e5-4b99-8f3d-9b209e7987ed"
+  },
+  {
+   "parameters": {
+    "jsCode": "const items = ($input.first().json.body || {}).items || [];\nconst low = items.filter(i => Number(i.stock) < Number(i.min));\nif (!low.length) return [];\nreturn [{ json: { low } }];"
+   },
+   "id": "ef18a9ad-6ec7-402f-b9b5-6b93033beaec",
+   "name": "Prepare",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://mock:8000/slack",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ channel: '#inventario', text: 'Inventario bajo: ' + $('Prepare').first().json.low.map(i => i.sku + ' (' + i.stock + ')').join(', ') }) }}",
+    "options": {}
+   },
+   "id": "030bdb0e-779f-4eb2-a5af-bb1127d271eb",
+   "name": "Enviar a slack",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    440,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Prepare",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare": {
+   "main": [
+    [
+     {
+      "node": "Enviar a slack",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "pp19labZ00errors"
+ },
+ "pinData": {}
+}
