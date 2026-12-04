@@ -1,0 +1,18 @@
+{
+  "/": [
+    {"q": "How much does it cost to migrate from Zapier to self-hosted n8n?", "a": "The migration is $500 to $2,000 one-time, depending on the number of Zaps, and includes 30 days of fixes. Optional maintenance starts at $49 a month."},
+    {"q": "How much does a server for self-hosted n8n cost per month?", "a": "A 2 vCPU / 4 GB VPS usually costs $6 to $12 a month. The calculator on the page compares that with your Zapier bill."},
+    {"q": "Can I go back to Zapier if something fails after switching to n8n?", "a": "Yes. Zaps are switched one at a time after a week running in parallel, and Zapier stays paused, not deleted, for 30 days, so rolling back means turning it back on."},
+    {"q": "Does self-hosted n8n have task limits like Zapier?", "a": "No, self-hosted n8n has no task limit. Zapier counts each action as a task; filters and triggers do not count."},
+    {"q": "Can a contractor host n8n for my business under the Sustainable Use License?", "a": "The license allows use for a business's internal purposes but not reselling n8n as a hosted service. That is why each client gets their own instance on their own server and account, installed and maintained by a contractor."},
+    {"q": "What security comes with the n8n server, beyond just installing n8n?", "a": "Key-only SSH with no root logins, a firewall open only on 22, 80 and 443, fail2ban, automatic security updates and HTTPS with Caddy. Backups are daily, encrypted and off-server for 30 days, with a monthly restore test."}
+  ],
+  "/es/": [
+    {"q": "¿Cuánto cuesta migrar de Zapier a n8n autoalojado?", "a": "La migración cuesta de $500 a $2,000, pago único según el número de Zaps, e incluye 30 días de correcciones. El mantenimiento opcional cuesta desde $49 al mes."},
+    {"q": "¿Cuánto cuesta al mes un servidor para n8n autoalojado?", "a": "Un VPS de 2 vCPU / 4 GB suele costar de $6 a $12 al mes. La calculadora de la página lo compara con tu factura de Zapier."},
+    {"q": "¿Puedo volver a Zapier si algo falla después de pasar a n8n?", "a": "Sí. Se cambia Zap por Zap después de una semana en paralelo, y Zapier queda en pausa, no borrado, 30 días, así que volver atrás es encenderlo otra vez."},
+    {"q": "¿n8n autoalojado tiene límite de tareas como Zapier?", "a": "No, n8n autoalojado no tiene límite de tareas. Zapier cuenta cada acción como tarea; los filtros y disparadores no cuentan."},
+    {"q": "¿Un contratista puede alojar n8n para mi negocio con la Sustainable Use License?", "a": "La licencia permite usarlo para fines internos de un negocio, pero no revenderlo como servicio alojado. Por eso cada cliente tiene su propia instancia en su servidor y su cuenta, instalada y mantenida por un contratista."},
+    {"q": "¿Qué seguridad trae el servidor de n8n, además de instalar n8n?", "a": "SSH solo con llave y sin root, firewall abierto solo en 22, 80 y 443, fail2ban, actualizaciones de seguridad automáticas y HTTPS con Caddy. Las copias son diarias, cifradas y fuera del servidor durante 30 días, con prueba de restauración mensual."}
+  ]
+}
