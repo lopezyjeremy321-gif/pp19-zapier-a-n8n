@@ -1,0 +1,15 @@
+{
+ "nodos": [
+  {
+   "@type": "Service",
+   "name": "Zapier to n8n migration for small businesses",
+   "description": "Demo case: savings calculator, Zap inventory, hardened server and human approval before anything reaches customers. $500–2,000. See if it pays off.",
+   "url": "https://pp19-zapier-a-n8n.vercel.app/",
+   "serviceType": "Zapier to n8n migration for small businesses",
+   "areaServed": "Remote"
+  }
+ ],
+ "rutas": [
+  "/"
+ ]
+}
