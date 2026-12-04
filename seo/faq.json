@@ -1,18 +1,406 @@
 {
   "/": [
-    {"q": "How much does it cost to migrate from Zapier to self-hosted n8n?", "a": "The migration is $500 to $2,000 one-time, depending on the number of Zaps, and includes 30 days of fixes. Optional maintenance starts at $49 a month."},
-    {"q": "How much does a server for self-hosted n8n cost per month?", "a": "A 2 vCPU / 4 GB VPS usually costs $6 to $12 a month. The calculator on the page compares that with your Zapier bill."},
-    {"q": "Can I go back to Zapier if something fails after switching to n8n?", "a": "Yes. Zaps are switched one at a time after a week running in parallel, and Zapier stays paused, not deleted, for 30 days, so rolling back means turning it back on."},
-    {"q": "Does self-hosted n8n have task limits like Zapier?", "a": "No, self-hosted n8n has no task limit. Zapier counts each action as a task; filters and triggers do not count."},
-    {"q": "Can a contractor host n8n for my business under the Sustainable Use License?", "a": "The license allows use for a business's internal purposes but not reselling n8n as a hosted service. That is why each client gets their own instance on their own server and account, installed and maintained by a contractor."},
-    {"q": "What security comes with the n8n server, beyond just installing n8n?", "a": "Key-only SSH with no root logins, a firewall open only on 22, 80 and 443, fail2ban, automatic security updates and HTTPS with Caddy. Backups are daily, encrypted and off-server for 30 days, with a monthly restore test."}
+    {
+      "q": "How much does it cost to migrate from Zapier to self-hosted n8n?",
+      "a": "The migration is $500 to $2,000 one-time, depending on the number of Zaps, and includes 30 days of fixes. Optional maintenance starts at $49 a month."
+    },
+    {
+      "q": "How much does a server for self-hosted n8n cost per month?",
+      "a": "A 2 vCPU / 4 GB VPS usually costs $6 to $12 a month. The calculator on the page compares that with your Zapier bill."
+    },
+    {
+      "q": "Can I go back to Zapier if something fails after switching to n8n?",
+      "a": "Yes. Zaps are switched one at a time after a week running in parallel, and Zapier stays paused, not deleted, for 30 days, so rolling back means turning it back on."
+    },
+    {
+      "q": "Does self-hosted n8n have task limits like Zapier?",
+      "a": "No, self-hosted n8n has no task limit. Zapier counts each action as a task; filters and triggers do not count."
+    },
+    {
+      "q": "Can a contractor host n8n for my business under the Sustainable Use License?",
+      "a": "The license allows use for a business's internal purposes but not reselling n8n as a hosted service. That is why each client gets their own instance on their own server and account, installed and maintained by a contractor."
+    },
+    {
+      "q": "What security comes with the n8n server, beyond just installing n8n?",
+      "a": "Key-only SSH with no root logins, a firewall open only on 22, 80 and 443, fail2ban, automatic security updates and HTTPS with Caddy. Backups are daily, encrypted and off-server for 30 days, with a monthly restore test."
+    },
+    {
+      "q": "When is migrating from Zapier to n8n not worth it?",
+      "a": "With a low Zapier bill plus a maintenance plan, self-hosted n8n can cost more. The calculator says so plainly: for the demo client's $103.50 bill, the first year with $49 maintenance came out $242 more expensive than Zapier."
+    },
+    {
+      "q": "How many months does it take for an n8n migration to pay for itself?",
+      "a": "It depends on your bill. In the demo, an $800 migration with no maintenance paid back in 8.4 months on a $103.50 bill; with a $400 monthly bill it pays back in about 5 months."
+    },
+    {
+      "q": "How does the Zapier vs n8n savings calculator work?",
+      "a": "You enter your monthly Zapier bill, the server cost, the maintenance plan (none, $49 or $99) and the one-time migration price, and it shows whether and when the switch pays off."
+    },
+    {
+      "q": "What counts as a task in Zapier billing?",
+      "a": "Zapier counts each action step that runs as a task; triggers and filters do not count. The inventory adds up your tasks per month from the task history."
+    },
+    {
+      "q": "What do I need to give you to quote a Zapier migration?",
+      "a": "Your Zapier invoice and read access to the task history so the inventory can count tasks per month and map each Zap to n8n nodes. The quote comes from that inventory."
+    },
+    {
+      "q": "What accesses do you need for the migration itself?",
+      "a": "Written authorization plus access to Zapier task history, the accounts of the connected apps, the VPS provider account in your name and your domain."
+    },
+    {
+      "q": "Who owns the n8n server and the workflows after the migration?",
+      "a": "You do. The server, domain, app accounts and n8n instance are in your name, and the keys (.env, encryption key, backup private key) are handed over to you."
+    },
+    {
+      "q": "Can every Zap be rebuilt in n8n with a native node?",
+      "a": "Most can. In the demo, 10 of 12 Zaps had a direct node (3 of them with an added approval step), the paid-invoice alert used QuickBooks webhooks, and the Google review alert needed an HTTP request to the Business Profile API because there is no node."
+    },
+    {
+      "q": "Which apps were in the demo Zap inventory?",
+      "a": "Typeform, HubSpot, Shopify, Google Sheets, QuickBooks webhooks, Slack, Gmail, Google Calendar, Twilio, Google Drive and the Google Business Profile API, across 12 Zaps of a fictional hardware store."
+    },
+    {
+      "q": "What is the human approval step before n8n sends emails or SMS to customers?",
+      "a": "Workflows that send to customers or suppliers pause on a Wait node until a person approves through a link; rejecting blocks the send. In the demo this covers the welcome email, purchase orders and delivery SMS."
+    },
+    {
+      "q": "Can I turn off human approval for a workflow that sends to customers?",
+      "a": "Yes, but only if you ask in writing for that specific workflow. By default, every workflow that messages third parties needs a person's approval."
+    },
+    {
+      "q": "How will I find out if an n8n workflow fails?",
+      "a": "An alert workflow built on the Error Trigger is set as the error workflow for all flows, so any error notifies the owner. The end-to-end test checks that an error fires the alert."
+    },
+    {
+      "q": "How were the migrated n8n workflows tested?",
+      "a": "Each step's logic runs with sample data in automated tests (13 of 13), and an end-to-end test in real n8n with Postgres covered webhook, approval, send, rejection and error alert (12 of 12)."
+    },
+    {
+      "q": "How long does a Zapier to n8n migration take from start to cutover?",
+      "a": "The runbook plans inventory on day 1, the server on day 2, workflows on days 3 to 6 and a week in parallel after that, with Zaps switched one at a time. The 30 days of fixes start at cutover."
+    },
+    {
+      "q": "What happens during the week Zapier and n8n run in parallel?",
+      "a": "Both systems run for 7 days; in n8n, workflows that send to third parties stay in approval mode, and results are compared with Zapier every day before each Zap is switched."
+    },
+    {
+      "q": "When should I cancel my Zapier subscription after moving to n8n?",
+      "a": "After everything has worked for 30 days following cutover. Until then Zapier stays paused, not deleted, so you can roll back."
+    },
+    {
+      "q": "What do I receive at the end of the migration?",
+      "a": "Server and app accesses, the .env stored in your password manager, the migration runbook and the test report."
+    },
+    {
+      "q": "How is the migration payment split?",
+      "a": "Under the contract template, 50% is paid at the start and 50% at cutover. Maintenance afterwards is optional and month to month."
+    },
+    {
+      "q": "What does the optional n8n maintenance plan include?",
+      "a": "Updates, backup checks and monitoring, from $49 a month. There is no lifetime support because n8n changes several times a year."
+    },
+    {
+      "q": "What if I skip maintenance and a major n8n update comes out?",
+      "a": "Major updates outside a maintenance plan are quoted separately. Versions are pinned, so the server does not update itself without testing."
+    },
+    {
+      "q": "Why pin the n8n version instead of using the latest tag?",
+      "a": "Production should not update itself. n8n and Postgres versions are pinned, and updates are applied after testing; the demo uses n8n 3.4.1 with Postgres 17."
+    },
+    {
+      "q": "Which VPS size is enough for self-hosted n8n for a small business?",
+      "a": "The page uses a 2 vCPU / 4 GB VPS as the reference, which usually costs $6 to $12 a month. The server goes in your own provider account."
+    },
+    {
+      "q": "Which operating system and stack does the n8n server use?",
+      "a": "Ubuntu 24.04 on the VPS, with Docker Compose running n8n, Postgres and Caddy. n8n is reachable only through Caddy, never exposed directly."
+    },
+    {
+      "q": "How are n8n backups encrypted, and who holds the key?",
+      "a": "Backups are encrypted with age. The server only has the public key and the private key stays off the server with you, so stealing a backup is not enough to read it."
+    },
+    {
+      "q": "Where are the n8n backups stored?",
+      "a": "Off the server, in storage in your name with a different provider, synced with rclone. They are kept for 30 days."
+    },
+    {
+      "q": "How do you know the n8n backups actually restore?",
+      "a": "Once a month the latest backup is restored into a throwaway database and the restored workflows are counted."
+    },
+    {
+      "q": "What happens if I lose the n8n encryption key?",
+      "a": "Without the N8N_ENCRYPTION_KEY, the credentials stored in n8n cannot be read. That is why it is saved in your password manager."
+    },
+    {
+      "q": "Where are API keys and passwords stored on the n8n server?",
+      "a": "Secrets live in the server's .env and in n8n's credential store, never in files in the repo."
+    },
+    {
+      "q": "Why only key-based SSH and no root login on the server?",
+      "a": "Password logins can be brute-forced, and direct root access gives an attacker full control. Access is through a non-root sudo user with an SSH key, and fail2ban blocks repeated attempts."
+    },
+    {
+      "q": "Why does the server need Caddy in front of n8n?",
+      "a": "Caddy gets and renews HTTPS certificates automatically and keeps n8n on Docker's internal network, so n8n is never exposed directly to the internet."
+    },
+    {
+      "q": "How is the server hardening checked before go-live?",
+      "a": "An audit script checks the setup after installation, and the hardening script can run first in dry-run mode. All 8 server scripts passed syntax checks and a dry run."
+    },
+    {
+      "q": "Can I resell automations built on n8n to my own customers?",
+      "a": "That falls outside internal business use under the Sustainable Use License, so a commercial license is reviewed with n8n before starting. This is not legal advice."
+    },
+    {
+      "q": "Will you host my n8n on a shared server with other clients?",
+      "a": "No. Each client gets their own instance on their own server and account; one shared server for several clients would mean offering n8n as a hosted service."
+    },
+    {
+      "q": "Is n8n open source?",
+      "a": "n8n is source-available under the Sustainable Use License, not a classic open-source license. This repo's own code is MIT; n8n keeps its own license."
+    },
+    {
+      "q": "What is the liability limit in the migration contract?",
+      "a": "In the contract template, total liability is capped at what the client paid in the 3 months before the claim, with no indirect damages. It is a template, not legal advice."
+    },
+    {
+      "q": "What if the n8n server itself goes down after the switch?",
+      "a": "The latest backup is restored following the restore-test procedure, or you go back to Zapier, which stays intact for 30 days."
+    },
+    {
+      "q": "Is Ferretería Los Alcarrizos a real client?",
+      "a": "No. It is a fictional hardware store; its $103.50 Zapier bill and its task volumes are invented for the example."
+    },
+    {
+      "q": "How many tasks a month did the demo inventory have?",
+      "a": "1,968 tasks a month across 12 Zaps, with the store-order-to-sales-sheet Zap the largest at 620."
+    },
+    {
+      "q": "Does n8n support a Shopify order to Google Sheets workflow like Zapier?",
+      "a": "Yes. In the demo inventory, the Shopify order to sales sheet Zap maps directly to a Shopify Trigger and a Google Sheets node."
+    },
+    {
+      "q": "Can n8n run scheduled jobs like a daily sales summary email?",
+      "a": "Yes. The demo uses a Schedule Trigger for the daily sales summary, the low-inventory alert and the weekly copy of the sheets to Drive."
+    },
+    {
+      "q": "Can I try the migration code myself?",
+      "a": "Yes. The repo is public under MIT, with the inventory, workflow generator, server scripts and tests; the end-to-end test in real n8n needs Docker."
+    },
+    {
+      "q": "Is the Zapier to n8n landing page accessible?",
+      "a": "Yes. axe found 0 accessibility violations in English and Spanish, in light and dark mode."
+    },
+    {
+      "q": "How do I book a call about moving off Zapier?",
+      "a": "Use the Book 15 minutes button on the page, or write to jeremy@jeiperdservices.com or on WhatsApp."
+    },
+    {
+      "q": "Do you offer the migration in Spanish?",
+      "a": "Yes. The page and the repo docs are in English and Spanish, and Jeremy López works from the Dominican Republic."
+    }
   ],
   "/es/": [
-    {"q": "¿Cuánto cuesta migrar de Zapier a n8n autoalojado?", "a": "La migración cuesta de $500 a $2,000, pago único según el número de Zaps, e incluye 30 días de correcciones. El mantenimiento opcional cuesta desde $49 al mes."},
-    {"q": "¿Cuánto cuesta al mes un servidor para n8n autoalojado?", "a": "Un VPS de 2 vCPU / 4 GB suele costar de $6 a $12 al mes. La calculadora de la página lo compara con tu factura de Zapier."},
-    {"q": "¿Puedo volver a Zapier si algo falla después de pasar a n8n?", "a": "Sí. Se cambia Zap por Zap después de una semana en paralelo, y Zapier queda en pausa, no borrado, 30 días, así que volver atrás es encenderlo otra vez."},
-    {"q": "¿n8n autoalojado tiene límite de tareas como Zapier?", "a": "No, n8n autoalojado no tiene límite de tareas. Zapier cuenta cada acción como tarea; los filtros y disparadores no cuentan."},
-    {"q": "¿Un contratista puede alojar n8n para mi negocio con la Sustainable Use License?", "a": "La licencia permite usarlo para fines internos de un negocio, pero no revenderlo como servicio alojado. Por eso cada cliente tiene su propia instancia en su servidor y su cuenta, instalada y mantenida por un contratista."},
-    {"q": "¿Qué seguridad trae el servidor de n8n, además de instalar n8n?", "a": "SSH solo con llave y sin root, firewall abierto solo en 22, 80 y 443, fail2ban, actualizaciones de seguridad automáticas y HTTPS con Caddy. Las copias son diarias, cifradas y fuera del servidor durante 30 días, con prueba de restauración mensual."}
+    {
+      "q": "¿Cuánto cuesta migrar de Zapier a n8n autoalojado?",
+      "a": "La migración cuesta de $500 a $2,000, pago único según el número de Zaps, e incluye 30 días de correcciones. El mantenimiento opcional cuesta desde $49 al mes."
+    },
+    {
+      "q": "¿Cuánto cuesta al mes un servidor para n8n autoalojado?",
+      "a": "Un VPS de 2 vCPU / 4 GB suele costar de $6 a $12 al mes. La calculadora de la página lo compara con tu factura de Zapier."
+    },
+    {
+      "q": "¿Puedo volver a Zapier si algo falla después de pasar a n8n?",
+      "a": "Sí. Se cambia Zap por Zap después de una semana en paralelo, y Zapier queda en pausa, no borrado, 30 días, así que volver atrás es encenderlo otra vez."
+    },
+    {
+      "q": "¿n8n autoalojado tiene límite de tareas como Zapier?",
+      "a": "No, n8n autoalojado no tiene límite de tareas. Zapier cuenta cada acción como tarea; los filtros y disparadores no cuentan."
+    },
+    {
+      "q": "¿Un contratista puede alojar n8n para mi negocio con la Sustainable Use License?",
+      "a": "La licencia permite usarlo para fines internos de un negocio, pero no revenderlo como servicio alojado. Por eso cada cliente tiene su propia instancia en su servidor y su cuenta, instalada y mantenida por un contratista."
+    },
+    {
+      "q": "¿Qué seguridad trae el servidor de n8n, además de instalar n8n?",
+      "a": "SSH solo con llave y sin root, firewall abierto solo en 22, 80 y 443, fail2ban, actualizaciones de seguridad automáticas y HTTPS con Caddy. Las copias son diarias, cifradas y fuera del servidor durante 30 días, con prueba de restauración mensual."
+    },
+    {
+      "q": "¿Cuándo no conviene migrar de Zapier a n8n?",
+      "a": "Con una factura baja de Zapier y un plan de mantenimiento, n8n autoalojado puede salir más caro. La calculadora lo dice tal cual: con la factura demo de $103,50, el primer año con mantenimiento de $49 salía $242 más caro que Zapier."
+    },
+    {
+      "q": "¿En cuántos meses se paga sola una migración a n8n?",
+      "a": "Depende de tu factura. En la demo, una migración de $800 sin mantenimiento se recuperaba en 8,4 meses con una factura de $103,50; con una factura de $400 al mes se recupera en unos 5 meses."
+    },
+    {
+      "q": "¿Cómo funciona la calculadora de ahorro entre Zapier y n8n?",
+      "a": "Escribes tu factura mensual de Zapier, el costo del servidor, el plan de mantenimiento (ninguno, $49 o $99) y el precio único de la migración, y te dice si el cambio se paga y cuándo."
+    },
+    {
+      "q": "¿Qué cuenta como tarea en la factura de Zapier?",
+      "a": "Zapier cuenta como tarea cada paso de acción que se ejecuta; los disparadores y los filtros no cuentan. El inventario suma tus tareas al mes a partir del historial."
+    },
+    {
+      "q": "¿Qué necesitas de mí para cotizar una migración de Zapier?",
+      "a": "Tu factura de Zapier y acceso de lectura al historial de tareas, para que el inventario cuente las tareas al mes y traduzca cada Zap a nodos de n8n. La cotización sale de ese inventario."
+    },
+    {
+      "q": "¿Qué accesos necesitas para hacer la migración?",
+      "a": "Autorización por escrito y acceso al historial de tareas de Zapier, a las cuentas de las apps conectadas, a la cuenta del proveedor del VPS a tu nombre y a tu dominio."
+    },
+    {
+      "q": "¿De quién son el servidor de n8n y los flujos después de la migración?",
+      "a": "Tuyos. El servidor, el dominio, las cuentas de las apps y la instancia de n8n están a tu nombre, y las claves (.env, clave de cifrado y clave privada de copias) se te entregan."
+    },
+    {
+      "q": "¿Todos los Zaps se pueden reconstruir en n8n con un nodo nativo?",
+      "a": "La mayoría sí. En la demo, 10 de 12 Zaps tenían nodo directo (3 con paso de aprobación añadido), el aviso de factura pagada usó webhooks de QuickBooks y la alerta de reseñas de Google necesitó una llamada HTTP a la API de Business Profile porque no hay nodo."
+    },
+    {
+      "q": "¿Qué apps había en el inventario demo de Zaps?",
+      "a": "Typeform, HubSpot, Shopify, Google Sheets, webhooks de QuickBooks, Slack, Gmail, Google Calendar, Twilio, Google Drive y la API de Google Business Profile, en 12 Zaps de una ferretería ficticia."
+    },
+    {
+      "q": "¿Qué es el paso de aprobación humana antes de que n8n envíe correos o SMS a clientes?",
+      "a": "Los flujos que envían a clientes o proveedores se detienen en un nodo Wait hasta que una persona aprueba por enlace; rechazar bloquea el envío. En la demo cubre el correo de bienvenida, las órdenes de compra y el SMS de entrega."
+    },
+    {
+      "q": "¿Puedo quitar la aprobación humana en un flujo que envía a clientes?",
+      "a": "Sí, pero solo si lo pides por escrito para ese flujo concreto. Por defecto, todo flujo que envía mensajes a terceros requiere la aprobación de una persona."
+    },
+    {
+      "q": "¿Cómo me entero si un flujo de n8n falla?",
+      "a": "Un flujo de alertas con Error Trigger queda como flujo de error de todos, así que cualquier fallo avisa al dueño. La prueba de punta a punta comprueba que un error dispara la alerta."
+    },
+    {
+      "q": "¿Cómo se probaron los flujos migrados a n8n?",
+      "a": "La lógica de cada paso se ejecuta con datos de ejemplo en pruebas automáticas (13 de 13), y una prueba de punta a punta en n8n real con Postgres cubrió webhook, aprobación, envío, rechazo y alerta de error (12 de 12)."
+    },
+    {
+      "q": "¿Cuánto tarda una migración de Zapier a n8n desde el inicio hasta el corte?",
+      "a": "El runbook prevé el inventario el día 1, el servidor el día 2, los flujos de los días 3 a 6 y después una semana en paralelo, con cambio Zap por Zap. Los 30 días de correcciones cuentan desde el corte."
+    },
+    {
+      "q": "¿Qué pasa durante la semana en que Zapier y n8n corren en paralelo?",
+      "a": "Ambos sistemas corren 7 días; en n8n, los flujos que envían a terceros quedan en modo aprobación, y cada día se comparan los resultados con Zapier antes de cambiar cada Zap."
+    },
+    {
+      "q": "¿Cuándo debo cancelar mi suscripción de Zapier después de pasar a n8n?",
+      "a": "Cuando todo haya funcionado 30 días después del corte. Hasta entonces Zapier queda en pausa, no borrado, para poder volver atrás."
+    },
+    {
+      "q": "¿Qué recibo al terminar la migración?",
+      "a": "Los accesos al servidor y a las apps, el .env guardado en tu gestor de contraseñas, el runbook de la migración y el informe de pruebas."
+    },
+    {
+      "q": "¿Cómo se divide el pago de la migración?",
+      "a": "Según la plantilla de contrato, 50 % al inicio y 50 % al corte. El mantenimiento posterior es opcional y mes a mes."
+    },
+    {
+      "q": "¿Qué incluye el plan opcional de mantenimiento de n8n?",
+      "a": "Actualizaciones, revisión de copias y monitoreo, desde $49 al mes. No hay soporte de por vida porque n8n cambia varias veces al año."
+    },
+    {
+      "q": "¿Qué pasa si no contrato mantenimiento y sale una actualización mayor de n8n?",
+      "a": "Las actualizaciones mayores fuera del plan de mantenimiento se cotizan aparte. Las versiones están fijadas, así que el servidor no se actualiza solo sin probar."
+    },
+    {
+      "q": "¿Por qué fijar la versión de n8n en vez de usar la etiqueta latest?",
+      "a": "Producción no debe actualizarse sola. Las versiones de n8n y Postgres están fijadas y se actualizan después de probar; la demo usa n8n 3.4.1 con Postgres 17."
+    },
+    {
+      "q": "¿Qué tamaño de VPS basta para n8n autoalojado en un negocio pequeño?",
+      "a": "La página toma como referencia un VPS de 2 vCPU / 4 GB, que suele costar de $6 a $12 al mes. El servidor va en tu propia cuenta del proveedor."
+    },
+    {
+      "q": "¿Qué sistema operativo y componentes usa el servidor de n8n?",
+      "a": "Ubuntu 24.04 en el VPS, con Docker Compose corriendo n8n, Postgres y Caddy. A n8n solo se llega a través de Caddy, nunca queda expuesto directo."
+    },
+    {
+      "q": "¿Cómo se cifran las copias de n8n y quién tiene la clave?",
+      "a": "Las copias se cifran con age. El servidor solo tiene la clave pública y la privada queda fuera del servidor, contigo, así que robar una copia no basta para leerla."
+    },
+    {
+      "q": "¿Dónde se guardan las copias de n8n?",
+      "a": "Fuera del servidor, en un almacenamiento a tu nombre con otro proveedor, sincronizado con rclone. Se guardan 30 días."
+    },
+    {
+      "q": "¿Cómo sabes que las copias de n8n de verdad se restauran?",
+      "a": "Una vez al mes se restaura la última copia en una base de datos desechable y se cuentan los flujos restaurados."
+    },
+    {
+      "q": "¿Qué pasa si pierdo la clave de cifrado de n8n?",
+      "a": "Sin la N8N_ENCRYPTION_KEY no se pueden leer las credenciales guardadas en n8n. Por eso se guarda en tu gestor de contraseñas."
+    },
+    {
+      "q": "¿Dónde se guardan las claves de API y contraseñas en el servidor de n8n?",
+      "a": "Los secretos van en el .env del servidor y en las credenciales de n8n, nunca en archivos del repositorio."
+    },
+    {
+      "q": "¿Por qué SSH solo con llave y sin acceso de root en el servidor?",
+      "a": "Las contraseñas se pueden adivinar por fuerza bruta y el acceso directo de root da control total a un atacante. Se entra con un usuario sudo sin privilegios de root y llave SSH, y fail2ban bloquea los intentos repetidos."
+    },
+    {
+      "q": "¿Para qué necesita el servidor Caddy delante de n8n?",
+      "a": "Caddy activa y renueva HTTPS por sí solo y mantiene n8n en la red interna de Docker, así que n8n nunca queda expuesto directo a internet."
+    },
+    {
+      "q": "¿Cómo se comprueba el endurecimiento del servidor antes de ponerlo en marcha?",
+      "a": "Un script de auditoría revisa la instalación, y el script de endurecimiento puede probarse antes en modo simulación. Los 8 scripts del servidor pasaron revisión de sintaxis y simulación."
+    },
+    {
+      "q": "¿Puedo revender a mis clientes automatizaciones hechas con n8n?",
+      "a": "Eso queda fuera del uso interno del negocio de la Sustainable Use License, así que antes de empezar se revisa con n8n la licencia comercial que corresponda. No es asesoría legal."
+    },
+    {
+      "q": "¿Alojarás mi n8n en un servidor compartido con otros clientes?",
+      "a": "No. Cada cliente tiene su propia instancia en su servidor y su cuenta; un servidor compartido para varios clientes sería ofrecer n8n como servicio alojado."
+    },
+    {
+      "q": "¿n8n es de código abierto?",
+      "a": "n8n tiene el código disponible bajo la Sustainable Use License, que no es una licencia de código abierto clásica. El código de este repositorio es MIT; n8n mantiene su propia licencia."
+    },
+    {
+      "q": "¿Cuál es el límite de responsabilidad del contrato de migración?",
+      "a": "En la plantilla de contrato, la responsabilidad total se limita a lo pagado por el cliente en los 3 meses anteriores al reclamo, sin daños indirectos. Es una plantilla, no asesoría legal."
+    },
+    {
+      "q": "¿Qué pasa si el propio servidor de n8n se cae después del cambio?",
+      "a": "Se restaura la última copia con el procedimiento de prueba de restauración, o se vuelve a Zapier, que sigue intacto 30 días."
+    },
+    {
+      "q": "¿Ferretería Los Alcarrizos es un cliente real?",
+      "a": "No. Es una ferretería ficticia; su factura de Zapier de $103,50 y sus volúmenes de tareas son inventados para el ejemplo."
+    },
+    {
+      "q": "¿Cuántas tareas al mes tenía el inventario demo?",
+      "a": "1.968 tareas al mes en 12 Zaps; el más grande era el de pedido de la tienda a hoja de ventas, con 620."
+    },
+    {
+      "q": "¿n8n permite un flujo de pedido de Shopify a Google Sheets como en Zapier?",
+      "a": "Sí. En el inventario demo, el Zap de pedido de Shopify a hoja de ventas pasa directo a un Shopify Trigger y un nodo de Google Sheets."
+    },
+    {
+      "q": "¿n8n puede ejecutar tareas programadas como un correo diario con el resumen de ventas?",
+      "a": "Sí. La demo usa un Schedule Trigger para el resumen diario de ventas, la alerta de inventario bajo y la copia semanal de las hojas a Drive."
+    },
+    {
+      "q": "¿Puedo probar yo mismo el código de la migración?",
+      "a": "Sí. El repositorio es público con licencia MIT, con el inventario, el generador de flujos, los scripts del servidor y las pruebas; la prueba de punta a punta en n8n real necesita Docker."
+    },
+    {
+      "q": "¿La página de la migración de Zapier a n8n es accesible?",
+      "a": "Sí. axe encontró 0 problemas de accesibilidad en inglés y español, en modo claro y oscuro."
+    },
+    {
+      "q": "¿Cómo agendo una llamada para dejar Zapier?",
+      "a": "Usa el botón de reservar 15 minutos en la página, o escribe a jeremy@jeiperdservices.com o por WhatsApp."
+    },
+    {
+      "q": "¿Ofreces la migración en español?",
+      "a": "Sí. La página y la documentación del repositorio están en inglés y español, y Jeremy López trabaja desde República Dominicana."
+    }
   ]
 }
