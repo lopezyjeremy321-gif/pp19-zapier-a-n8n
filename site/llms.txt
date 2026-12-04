@@ -1,10 +1,10 @@
-# Zapier to self-hosted n8n migration on a hardened server
+# Zapier to n8n migration for small businesses
 
-> Demo case: savings calculator, Zap inventory, hardened server and human approval before anything reaches customers. Migration $500–2,000. See if it pays.
+> Demo case: savings calculator, Zap inventory, hardened server and human approval before anything reaches customers. $500–2,000. See if it pays off.
 
 ## Pages
-- [Zapier to self-hosted n8n migration on a hardened server](https://pp19-zapier-a-n8n.vercel.app/): Demo case: savings calculator, Zap inventory, hardened server and human approval before anything reaches customers. Migration $500–2,000. See if it pays.
-- [Migrar de Zapier a n8n autoalojado en un servidor endurecido](https://pp19-zapier-a-n8n.vercel.app/es/): Caso demo: calculadora de ahorro, inventario de Zaps, servidor endurecido y aprobación humana antes de que algo llegue al cliente. Migración $500–2,000.
+- [Zapier to n8n migration for small businesses | Jeiperd](https://pp19-zapier-a-n8n.vercel.app/): Demo case: savings calculator, Zap inventory, hardened server and human approval before anything reaches customers. $500–2,000. See if it pays off.
+- [Migrar de Zapier a n8n para negocios | Jeiperd](https://pp19-zapier-a-n8n.vercel.app/es/): Caso demo: calculadora de ahorro, inventario de Zaps, servidor endurecido y aprobación humana antes de llegar al cliente. $500–2,000. Calcula tu ahorro.
 
 ## About
 - Built and operated by Jeiperd Solutions (Jeremy López, Dominican Republic). All services and case studies: https://jeiperd-servicios.vercel.app/all-services/

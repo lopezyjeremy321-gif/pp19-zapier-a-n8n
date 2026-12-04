@@ -50,9 +50,8 @@ def page(lang):
     hl = "".join(f"<li>{escape(h)}</li>" for h in hard)
     t = lambda e, s_: s_ if es else e
     body = f"""
-<div class="hero"><p class="kicker">{t("Automation migration · demo case", "Migración de automatizaciones · caso demo")}</p>
-<h1>Zapier <span class="arrow">→</span> n8n {t("on your own server.", "en tu propio servidor.")}</h1>
-<p class="lede">{t("I move your Zaps to self-hosted n8n with a hardened server, encrypted backups and human approval before anything goes to customers. And I tell you honestly when it is not worth it.", "Paso tus Zaps a n8n autoalojado con un servidor endurecido, copias cifradas y aprobación humana antes de que algo salga a tus clientes. Y te digo con números cuándo no te conviene.")}</p>
+<div class="hero"><h1>{t("Zapier to self-hosted n8n migration on a hardened server", "Migración de Zapier a n8n autoalojado en un servidor endurecido")}</h1>
+<p class="lede">{t("A demo case: I move your Zaps to self-hosted n8n with a hardened server, encrypted backups and human approval before anything goes to customers. And I tell you honestly when it is not worth it.", "Caso demo: paso tus Zaps a n8n autoalojado con un servidor endurecido, copias cifradas y aprobación humana antes de que algo salga a tus clientes. Y te digo con números cuándo no te conviene.")}</p>
 <div class="actions"><a class="btn" href="#calculadora">{t("Calculate your savings", "Calcula tu ahorro")}</a><a class="btn ghost" href="{CAL}">{t("Book 15 minutes", "Agenda 15 minutos")}</a></div></div>
 <section aria-labelledby="calc-h" id="calculadora"><h2 id="calc-h">{t("Is it worth it for you?", "¿Te conviene?")}</h2>
 <div class="calc"><form id="calc" novalidate>
@@ -64,7 +63,7 @@ def page(lang):
 <div class="verdict" id="verdict" role="status" aria-live="polite"><span class="tag" id="v-tag"></span><h3 id="v-text"></h3><dl id="v-rows"></dl></div></div></section>
 <section aria-labelledby="inv-h"><h2 id="inv-h">{t("Demo inventory: 12 Zaps, " + f"{PLAN['total_tasks_per_month']:,}" + " tasks a month", "Inventario demo: 12 Zaps, " + f"{PLAN['total_tasks_per_month']:,}" + " tareas al mes")}</h2>
 <p>{t("Fictional hardware store. Zapier counts each action as a task (filters and triggers do not); self-hosted n8n has no task limit.", "Ferretería ficticia. Zapier cuenta cada acción como tarea (los filtros y disparadores no); n8n autoalojado no tiene límite de tareas.")}</p>
-<div class="table-wrap"><table><thead><tr><th scope="col">Zap</th><th scope="col">{t("What it does", "Qué hace")}</th><th scope="col">{t("Tasks/mo", "Tareas/mes")}</th><th scope="col">{t("n8n nodes", "Nodos en n8n")}</th><th scope="col">{t("Equivalence", "Equivalencia")}</th></tr></thead><tbody>{rows}</tbody></table></div></section>
+<div class="table-wrap" tabindex="0" role="region" aria-label="{t("Zap inventory table", "Tabla del inventario de Zaps")}"><table><thead><tr><th scope="col">Zap</th><th scope="col">{t("What it does", "Qué hace")}</th><th scope="col">{t("Tasks/mo", "Tareas/mes")}</th><th scope="col">{t("n8n nodes", "Nodos en n8n")}</th><th scope="col">{t("Equivalence", "Equivalencia")}</th></tr></thead><tbody>{rows}</tbody></table></div></section>
 <section aria-labelledby="hd-h"><h2 id="hd-h">{t("Hardened server, not just “n8n installed”", "Servidor endurecido, no solo «n8n instalado»")}</h2><ul class="checklist">{hl}</ul></section>
 <section aria-labelledby="mt-h"><h2 id="mt-h">{t("Measured", "Medido")}</h2><ul class="cards">{met}</ul>
 <p class="note">{t("Each flow's logic runs in automated tests; the end-to-end test in real n8n (webhook → approval → send, rejection and error alert) runs with Docker. Results: verificacion/ in the repo.", "La lógica de cada flujo se ejecuta en pruebas automáticas; la prueba de punta a punta en n8n real (webhook → aprobación → envío, rechazo y alerta de error) corre con Docker. Resultados: verificacion/ en el repositorio.")}</p></section>
@@ -85,7 +84,7 @@ def page(lang):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/SpaceGrotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css"><script src="/theme.js" defer></script><script src="/calc.js" defer></script></head>
 <body><a class="skip" href="#main">{t("Skip to content", "Saltar al contenido")}</a>
-<div class="wrap"><header class="top"><a class="brand" href="{path}"><span class="pipe" aria-hidden="true"><i></i><i></i><i></i></span>Zapier → n8n</a>
+<div class="wrap"><header class="top"><a class="brand" href="{path}"><span class="pipe" aria-hidden="true"><i></i><i></i><i></i></span>{t("Zapier to n8n", "De Zapier a n8n")}</a>
 <nav aria-label="{t("Main", "Principal")}"><a class="chip" href="#calculadora">{t("Calculator", "Calculadora")}</a><a class="chip" href="{alt}" lang="{"en" if es else "es"}">{t("Español", "English")}</a><button class="theme-btn" id="theme" type="button">{t("Dark / light", "Oscuro / claro")}</button></nav></header></div>
 <main id="main" class="wrap">{body}</main>
 <footer class="wrap"><p>{t("Ferretería Los Alcarrizos is a fictional client.", "Ferretería Los Alcarrizos es un cliente ficticio.")} Jeremy López · Jeiperd Solutions</p></footer></body></html>"""
